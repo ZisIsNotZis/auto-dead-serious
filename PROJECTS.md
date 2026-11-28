@@ -5,7 +5,7 @@
 
 [横向比较与历史评分](docs/result/catalogue-redesign/README.md) · [工作区和验收规则](WORKSPACE.md)
 
-共 120 项，21 项已验收完成，45 个子模块（含 3 个暂缓），其余保留历史或参考状态。
+共 120 项，22 项已验收完成，44 个子模块（含 3 个暂缓），其余保留历史或参考状态。
 
 ## 已验收完成
 
@@ -33,6 +33,7 @@
 | [cppTest](https://github.com/ZisIsNotZis/cppTest) | [9afd565d](https://github.com/ZisIsNotZis/cppTest/blob/9afd565d34f11693e0f5a5cac3beb97b1e2a5f5b/COMPLETION.md) | 独立的表驱动 C/C++ 单元测试运行器。干净远端检出通过 47 项自检，覆盖混合语言、退出状态和并发运行。 | — |
 | [ygodoc.py](https://github.com/ZisIsNotZis/ygodoc.py) | [b2ba3980](https://github.com/ZisIsNotZis/ygodoc.py/blob/b2ba3980603dd83ce891b51186f8a853a6866cb1/COMPLETION.md) | 解析五个 ocgcore Lua 绑定文件，生成签名说明与 Sublime 补全。固定远端和 ocgcore 2d2e322d 实测输出 609 行 | 验收依据为固定的 ocgcore 版本，复现命令见项目 README。 |
 | [ygoDocGen](https://github.com/ZisIsNotZis/ygoDocGen) | [96b34b7c](https://github.com/ZisIsNotZis/ygoDocGen/blob/96b34b7c2692ab22a0acb8719e005d0d9b1194d0/COMPLETION.md) | v2.0.0 从五份 ocgcore 绑定源码生成 DataEditorX Lua API 文档，保留中文注释并导出逐字段证据。两个上游版本与两种 Python 的四组测试均 41 项通过；独立远端检出复验通过。 | 三项源码不可推断的字段仍明确标为未知。 |
+| [TokenQR](https://github.com/ZisIsNotZis/TokenQR) | [05b2420](https://github.com/ZisIsNotZis/TokenQR/blob/05b2420aaa7ef8c4c76b0b90b684beed82ed54b5/COMPLETION.md) | 干净远端检出，Chromium 五个场景通过。1280×720 和 390×844 均可直接批准或拒绝，批准后在独立上下文解密授权并完成回环模拟对话。 | 完成范围为粘贴二维码内容的本地最小 POC。 |
 
 ## 进行中与待验收
 
@@ -47,7 +48,6 @@
 | [agentic-animation](https://github.com/ZisIsNotZis/agentic-animation) | [92678d89](https://github.com/ZisIsNotZis/agentic-animation/tree/92678d8951d0782c8c31f32bdf4efcffc26a0b8d) | 可重复的叙事动画工具，已发布多集展示。本地 CPU 复验确认道具交接的视线机制，尚待验证观众能否从成片看懂交接对象。 | GPU 与浏览器渲染验收暂缓；恢复时用同一短片核对动作与道具交接的可读性。 |
 | [hypermaker](https://github.com/ZisIsNotZis/hypermaker) | [ff6d654f](https://github.com/ZisIsNotZis/hypermaker/tree/ff6d654ff5b277fdb5ea74b6a637eb799609ef8e) | 独立作者用自选素材做了六秒字幕片，收片同伴读对两条指令。重开修改一处后仍能原样取回旧片。两种语言的启动说明已补 Chromium 设置。 [复验](https://github.com/ZisIsNotZis/hypermaker/blob/ff6d654ff5b277fdb5ea74b6a637eb799609ef8e/docs/evidence/standalone-handoff.md) | 真实视觉模型、跨设备和人声理解仍待验证。 |
 | [vibeos](https://github.com/ZisIsNotZis/vibeos) | [cf652952](https://github.com/ZisIsNotZis/vibeos/tree/cf652952580167a8f84a737b9fc6ac03fdef6040) | 公开里程碑声明已关闭。固定提交 75 个服务测试、构建通过；真实浏览器 4/6，App Shop 安装入口及设置标题断言失败 | 重新验收从缺少应用到发布恢复的用户流程，并对齐设置测试 |
-| [TokenQR](https://github.com/ZisIsNotZis/TokenQR) | [622b4d08](https://github.com/ZisIsNotZis/TokenQR/tree/622b4d084afa9f5c07b12ba4fce9205eb165e3d1) | 仓内称最小授权 POC 已关闭；1440×1400 Chromium 中两个独立浏览器上下文跑通真实授权、密文中转及回环模拟上游对话。普通 1280×720 视口的授权确认按钮超出可点击区域。 | 确认授权弹层在普通桌面和窄屏都能完成全流程，限定到 POC。 |
 | [mycar](https://github.com/ZisIsNotZis/mycar) | [09e4fec6](https://github.com/ZisIsNotZis/mycar/tree/09e4fec6952c125c64645ed1e7d2fb3d36e52863) | 远端状态文档只收口 v13，现行入口 v17（紧凑 4460）。点选真实页面八个预设并等待动画结束，车长为 4460，全部仍触发硬约束 C13，部分还触发 C16/C17/C20；默认布局按钮标 4870 mm，实测是 5000 mm。 | 对齐 v13 历史状态和 v17 当前检验，明确 4460 布局各模式还没满足的几何条件。 |
 | [iba.py](https://github.com/ZisIsNotZis/iba.py) | [674aaeb7](https://github.com/ZisIsNotZis/iba.py/tree/674aaeb705519fdf9e62ab0e63c021a7a80d36a1) | README 双向入口已用合成两通道 JSON 往返真实 .dat，时戳、间隔和数据在容差内；尚未独立验证 IBA Analyzer 写入兼容及未支持的压缩格式。 | 补准确命名和输出边界，真实 Analyzer 读取至少一个自产文件并测试已知压缩拒绝。 |
 | [lmlayer](https://github.com/ZisIsNotZis/lmlayer) | [6c1dfdec](https://github.com/ZisIsNotZis/lmlayer/tree/6c1dfdecb73bee569a7f928832527f78aa753e93) | 公开代理接入、RAG、配额调度和工具过程，状态文档记录功能版本多年未核，以公开指令实际通过导入 smoke，确认 chat/completions、embeddings、rerank 三条路由；未接数据库与推理实例。 | 先验证普通请求、数据来源和每种配额边界，再验收完整接口。 |

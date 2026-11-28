@@ -109,9 +109,6 @@
 [submodule "sys_gal_rt"]
 	path = sys_gal_rt
 	url = https://github.com/ZisIsNotZis/sys_gal_rt.git
-[submodule "TokenQR"]
-	path = TokenQR
-	url = https://github.com/ZisIsNotZis/TokenQR.git
 [submodule "vibeos"]
 	path = vibeos
 	url = https://github.com/ZisIsNotZis/vibeos.git
