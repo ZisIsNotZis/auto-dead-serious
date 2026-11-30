@@ -10,7 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 ROW = re.compile(r"^\| \[[^\]]+\]\((https://github\.com/[^)]+)\)(?:（`[^`]+`）)? \| (.*)$", re.MULTILINE)
 PIN = re.compile(r"^\[[0-9a-f]+\]\((https://github\.com/[^)]+)/tree/([0-9a-f]{40})\)")
-
+PIN_ANYWHERE = re.compile(r"\[([0-9a-f]{7,40})\]\((https://github\.com/[^)]+)/tree/([0-9a-f]{7,40})\)")
 
 class ProjectIndexTest(unittest.TestCase):
     def test_completed_projects_link_to_their_own_fixed_completion_marker(self):
@@ -27,6 +27,19 @@ class ProjectIndexTest(unittest.TestCase):
                 self.assertIsNotNone(marker, "Expected this repository's fixed COMPLETION.md")
                 abbreviated, full = marker.groups()
                 self.assertTrue(full.startswith(abbreviated), "Completion label disagrees with its commit")
+
+    def test_every_pin_label_agrees_with_its_link(self):
+        """A bulk sha replacement can leave the visible label behind while the link moves.
+
+        Counting the anchors matters: an earlier version of this check used a regex that
+        matched nothing and therefore reported "no mismatches" over zero anchors.
+        """
+        text = (ROOT / "PROJECTS.md").read_text(encoding="utf-8")
+        anchors = re.findall(PIN_ANYWHERE, text)
+        self.assertGreaterEqual(len(anchors), 50, f"expected many tree pins, found {len(anchors)}")
+        for label, _url, full in anchors:
+            with self.subTest(label=label, link=full):
+                self.assertTrue(full.startswith(label), f"label {label} disagrees with link {full}")
 
     def test_unfinished_projects_match_submodules_and_pins(self):
         text = (ROOT / "PROJECTS.md").read_text(encoding="utf-8")
