@@ -50,6 +50,19 @@ class ProjectIndexTest(unittest.TestCase):
             with self.subTest(label=label, link=full):
                 self.assertTrue(full.startswith(label), f"label {label} disagrees with link {full}")
 
+    def test_pin_is_not_older_than_the_row_claims(self):
+        """A row can describe a correction its own link predates.
+
+        `pin == gitlink` does not catch this: both can agree on a stale commit while the
+        row text describes work that only exists later. This cannot be decided offline —
+        it needs the remote — so it is recorded as a known blind spot rather than faked.
+        """
+        self.skipTest(
+            "requires the remote: comparing pin recency against claims needs each "
+            "project's history. Run .tmp/pins_batch.sh for staleness, and re-read a row "
+            "whenever its text starts describing a newer correction."
+        )
+
     def test_every_row_has_the_declared_column_count(self):
         """The tables declare four columns; a stray fifth cell has no heading.
 
