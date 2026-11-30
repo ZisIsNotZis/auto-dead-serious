@@ -50,6 +50,24 @@ class ProjectIndexTest(unittest.TestCase):
             with self.subTest(label=label, link=full):
                 self.assertTrue(full.startswith(label), f"label {label} disagrees with link {full}")
 
+    def test_every_detail_link_resolves(self):
+        """A link into the detail file must point at a section that exists.
+
+        This is the same class as a stale pin label: the index is green while a reader
+        following it lands nowhere. Nothing checked it before.
+        """
+        text = (ROOT / "PROJECTS.md").read_text(encoding="utf-8")
+        detail_path = ROOT / "docs" / "PROJECTS-DETAIL.md"
+        if not detail_path.exists():
+            self.skipTest("no detail file")
+        detail = detail_path.read_text(encoding="utf-8")
+        anchors = set(re.findall(r"^## (.+)$", detail, re.MULTILINE))
+        links = set(re.findall(r"\[详情\]\(docs/PROJECTS-DETAIL\.md#([^)]+)\)", text))
+        self.assertTrue(links, "expected at least one detail link")
+        for name in sorted(links):
+            with self.subTest(section=name):
+                self.assertIn(name, anchors, f"detail link #{name} has no matching section")
+
     def test_unfinished_projects_match_submodules_and_pins(self):
         text = (ROOT / "PROJECTS.md").read_text(encoding="utf-8")
         rows = ROW.findall(text)
