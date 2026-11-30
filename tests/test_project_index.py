@@ -50,6 +50,22 @@ class ProjectIndexTest(unittest.TestCase):
             with self.subTest(label=label, link=full):
                 self.assertTrue(full.startswith(label), f"label {label} disagrees with link {full}")
 
+    def test_every_row_has_the_declared_column_count(self):
+        """The tables declare four columns; a stray fifth cell has no heading.
+
+        A row that grows a cell is invisible to a reader scanning headings, and this
+        happened five times before anyone noticed. Count it here.
+        """
+        text = (ROOT / "PROJECTS.md").read_text(encoding="utf-8")
+        rows = [l for l in text.split("\n") if l.startswith("| [")]
+        self.assertTrue(rows, "expected table rows")
+        for row in rows:
+            with self.subTest(row=row[:40]):
+                self.assertEqual(
+                    row.count("|"), 5,
+                    f"row has {row.count('|') - 1} cells, table declares 4",
+                )
+
     def test_every_detail_link_resolves(self):
         """A link into the detail file must point at a section that exists.
 
