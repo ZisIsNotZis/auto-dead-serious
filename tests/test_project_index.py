@@ -35,8 +35,17 @@ class ProjectIndexTest(unittest.TestCase):
         matched nothing and therefore reported "no mismatches" over zero anchors.
         """
         text = (ROOT / "PROJECTS.md").read_text(encoding="utf-8")
+        # Calibrate against the raw substring, not a fixed number: as projects finish, their
+        # /tree/ pins legitimately become /blob/.../COMPLETION.md links and the count drops.
+        # A hard floor would then red a correct index -- the same "written number expires"
+        # defect this repo keeps finding. What must hold is that every `/tree/` in the file
+        # is one this pattern actually checked.
+        raw = text.count("/tree/")
         anchors = re.findall(PIN_ANYWHERE, text)
-        self.assertGreaterEqual(len(anchors), 50, f"expected many tree pins, found {len(anchors)}")
+        self.assertEqual(
+            len(anchors), raw,
+            f"{raw} '/tree/' links but only {len(anchors)} were matched and checked",
+        )
         for label, _url, full in anchors:
             with self.subTest(label=label, link=full):
                 self.assertTrue(full.startswith(label), f"label {label} disagrees with link {full}")
