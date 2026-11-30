@@ -84,4 +84,15 @@ class ProjectIndexTest(unittest.TestCase):
             self.assertIn(path, links, f"Missing gitlink for {path}")
             declared[url] = links.pop(path)
         self.assertEqual(links, {}, "Gitlinks without a .gitmodules declaration")
-        self.assertDictEqual(declared, expected)
+
+        # Every *unfinished* project must have a gitlink pinned to the sha its row names.
+        for url, sha in expected.items():
+            self.assertIn(url, declared, f"No gitlink for unfinished project {url}")
+            self.assertEqual(declared[url], sha, f"Gitlink for {url} disagrees with its pin")
+
+        # A project that finishes keeps its gitlink but moves out of the unfinished section.
+        # Its row is then checked by the COMPLETION-marker test instead, so what matters here
+        # is only that no gitlink belongs to a repository the index does not list at all.
+        listed = {url for url, _ in ROW.findall(text)}
+        for url in declared:
+            self.assertIn(url, listed, f"Gitlink for {url} but no row in PROJECTS.md")
