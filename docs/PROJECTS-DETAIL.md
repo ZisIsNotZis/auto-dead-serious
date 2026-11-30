@@ -87,3 +87,8 @@ v1 数值里程碑后已恢复证书优化。**发布边界已在 `STATUS.md` �
 **[flashdb](https://github.com/ZisIsNotZis/flashdb) 的补充（原第五格）**：**文档阻塞已查清，不是“等某个版本”（#4553）**：HEAD 版 55,095 B 无 `## Historical design contracts`；索引版 64,912 B 有标题但 front 区 1 行 `.scratch/`；工作树版 80,678 B 有标题但 10 行 ⇒ **三版都过不了 `public_interface()`**。**但公开仓库今天根本跑不了这个入口（#4590，我亲核）**：`origin/master` 已被 force-update 成 **`f7a7706`**（937 条跟踪路径），`git cat-file -e f7a7706:scripts/package-verified.py` → **不存在**，`docs/7_INTERFACE.md` 是 36,215 B 的旧版被自己的 `public_interface()` 拒。脚本只在本机历史（`4bc082c`/`7e316a9`）与分支（`review/flashdb-portable-package` = `36f96de`）上。⇒ “能从公开检出打包”只能写成限定版：**只对已含脚本、定稿文档、两份证明、四个被证明点名的二进制的检出成立**。另两条实测：Windows 两轮独立 clone 都 EXIT 0（A vs A2 = **20 同/3 随 run 变/0 无法解释**）；**Linux 打不出包是因为 `pathlib` 把 Linux 绝对路径递给 Windows `.exe`（`os error 3`），而包里 ELF 在真 kernel 上能跑 1095/3 行/A10 B20** —— 这把“没有 Windows 所以打不了”换成了一个具体产品缺陷。**但这不是用户口子（已更正）**：监督者裁定临时证据放哪、文档怎么组织属项目自己的交付决定。`public_interface()`（`package-verified.py:11-21`）的修法就写在报错里：把 `.scratch/` 行**移到** `## Historical design contracts` **之后**，不是删掉。已派修。另一件留给下一个提交的人：该仓索引压着 **31 个已暂存文件**（9 bench + 22 engine/docs），blob 比对 0/31 在 7 个 ref 中出现，其中 **6 个 `MM` 文件的索引快照只存在于索引**⇒ 裸 `git commit` 会夹带，`git reset` 会丢不可恢复的快照，必须用显式 pathspec。
 
 **[helpagent](https://github.com/ZisIsNotZis/helpagent) 的补充（原第五格）**：封存已结束研究结论，以独立协议和合适对照验收下一项收益。下一次要动的只能是能区分「平台差异」与「产品缺陷」的 Windows 门禁，不是再开一轮模型实验。
+
+## agentic-animation
+
+目标：`episodes/comedy-checkin` 的观众不看字幕就能看出「物件从谁手里到了谁手里」。
+交接的归属只存在于**时间**里 —— 静止帧永远不可能显示它，一段片子必然可以。详见项目内 `.scratch/4616-handover-read/`。
