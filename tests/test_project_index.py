@@ -59,8 +59,9 @@ class ProjectIndexTest(unittest.TestCase):
         """
         self.skipTest(
             "requires the remote: comparing pin recency against claims needs each "
-            "project's history. Run .tmp/pins_batch.sh for staleness, and re-read a row "
-            "whenever its text starts describing a newer correction."
+            "project's history, which an offline index test cannot see. The rule is "
+            "manual: re-read a row's pin whenever its text starts describing a newer "
+            "correction than the one the pin was taken from."
         )
 
     def test_every_row_has_the_declared_column_count(self):
@@ -143,3 +144,7 @@ class ProjectIndexTest(unittest.TestCase):
         listed = {url for url, _ in ROW.findall(text)}
         for url in declared:
             self.assertIn(url, listed, f"Gitlink for {url} but no row in PROJECTS.md")
+
+
+if __name__ == "__main__":
+    unittest.main()
