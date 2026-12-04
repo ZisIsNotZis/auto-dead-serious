@@ -5,7 +5,7 @@
 
 [横向比较与历史评分](docs/result/catalogue-redesign/README.md) · [工作区和验收规则](WORKSPACE.md)
 
-共 120 项，24 项已验收完成，41 个子模块（含 3 个暂缓），其余保留历史或参考状态。
+共 120 项，25 项已验收完成，40 个子模块（含 3 个暂缓），其余保留历史或参考状态。
 
 ## 已验收完成
 
@@ -36,6 +36,7 @@
 | [TokenQR](https://github.com/ZisIsNotZis/TokenQR) | [05b2420](https://github.com/ZisIsNotZis/TokenQR/blob/05b2420aaa7ef8c4c76b0b90b684beed82ed54b5/COMPLETION.md) | 干净远端检出，Chromium 五个场景通过。1280×720 和 390×844 均可直接批准或拒绝，批准后在独立上下文解密授权并完成回环模拟对话。 | 完成范围为粘贴二维码内容的本地最小 POC。 |
 | [cppBorrow](https://github.com/ZisIsNotZis/cppBorrow) | [53afa335](https://github.com/ZisIsNotZis/cppBorrow/blob/53afa3354edc7e004429b02269e678eae23c5d2d/COMPLETION.md) | 用户从匿名新检出按 [Quick Start](https://github.com/ZisIsNotZis/cppBorrow/blob/53afa3354edc7e004429b02269e678eae23c5d2d/README.md#usage) 得到 `42 7`；定向检查覆盖借用、转移和空包装器销毁。结案针只补文档，示例与实现不变。 | 实验性 C++ 所有权包装器。生命周期由调用者保证，空取值无检查，不是通用借用检查。 |
 | [cppChan](https://github.com/ZisIsNotZis/cppChan) | [d53b95c6](https://github.com/ZisIsNotZis/cppChan/blob/d53b95c6542a53913e502de7d7c772ef51c33374/COMPLETION.md) | 用户从匿名新检出跑[有界 Quick Start](https://github.com/ZisIsNotZis/cppChan/blob/d53b95c6542a53913e502de7d7c772ef51c33374/README.md#bounded-quick-start)，退出 0；独立复验读到 `17`、`29`、EOF，定向测试 4/4。 | 单翻译单元、容量大于 1、发送完成后关闭并排空；pipeline 仍属实验，未验零容量或 MPMC。 |
+| [danmaku](https://github.com/ZisIsNotZis/danmaku) | [5d03bdd0](https://github.com/ZisIsNotZis/danmaku/blob/5d03bdd0e14c4034054f264243de41534dfe4066/COMPLETION.md) | 用户验收 [X11 单条中文弹幕](https://github.com/ZisIsNotZis/danmaku/blob/5d03bdd0e14c4034054f264243de41534dfe4066/README.md#quick-start)；从匿名新检出在隔离 Xvfb/Openbox 与 `xcompmgr -n` 下复跑，中文可见、约 6 秒正常退出；隔离检查通过透明、置顶和单点左击穿透。 | 仅验收所列 X11 配置；`-a` 未通过透明检查，未验 Wayland、其他桌面组合或所有弹幕及点击位置。 |
 
 ## 已验收阶段成果
 
@@ -63,7 +64,6 @@
 | [iba.py](https://github.com/ZisIsNotZis/iba.py) | [99b29383](https://github.com/ZisIsNotZis/iba.py/tree/99b2938313efefb6e28149926ed0a14975d07538) | 普通 JSON 与 PDA2 子集双向转换，干净远端检出 28 项通过。保留小数秒精度，拒绝缺数据的截断文件和未知压缩，失败保留旧输出。 [复跑](https://github.com/ZisIsNotZis/iba.py/blob/99b2938313efefb6e28149926ed0a14975d07538/EVIDENCE.md) | 已具备 Analyzer CSV 对照命令，待获准环境核对自产文件与官方导出。当前调度槽让给下一项目。 |
 | [lmlayer](https://github.com/ZisIsNotZis/lmlayer) | [9131153](https://github.com/ZisIsNotZis/lmlayer/tree/9131153ede0714000e26a059b9cdb52856e7ebad) | 单应用私有部署已发布。通过真实 SDK 与回环网关验证双账户订单权限和流式转发，重启服务和 PostgreSQL 后原样读回各自历史与余额。 [复验](https://github.com/ZisIsNotZis/lmlayer/blob/9131153ede0714000e26a059b9cdb52856e7ebad/docs/evidence/private-deployment.md) | 当前宿主无容器引擎，镜像、卷重启与真实容器入口仍待验证；调度槽先交下一项目。 |
 | [greenlet_fiber](https://github.com/ZisIsNotZis/greenlet_fiber) | [a72519a4](https://github.com/ZisIsNotZis/greenlet_fiber/tree/a72519a4b0cde50f63b0339632fce166ffdbbed6) | 在独立环境执行 README 协作调度的两个 fiber，均按顺序输出；README 对抢占/切换明确提示仍需严谨测试、可能导致解释器崩溃。 | 以协作路径为最低验收范围，明确不安全抢占的支持边界。 |
-| [danmaku](https://github.com/ZisIsNotZis/danmaku) | [163502f4](https://github.com/ZisIsNotZis/danmaku/tree/163502f4639f60186b4a12b81e7e1c0bbf46176d) | X11 弹幕引擎已提供演示，仍需独立复验当前目标入口。 | 在隔离 X11 下验证透明、置顶、点击穿透行为和引擎时间线，明确 Wayland 范围。 |
 | [ydkskill](https://github.com/ZisIsNotZis/ydkskill) | [69455991](https://github.com/ZisIsNotZis/ydkskill/tree/69455991d7fd49e8a253a7e2a10f2084758e3c19) | 卡组构建和分析知识技能树，包含数据与验证工作说明 | 取公开样例从起始卡组到可核验分析，明确与 ygoskill 的范围 |
 | [ygoskill](https://github.com/ZisIsNotZis/ygoskill) | [12089803](https://github.com/ZisIsNotZis/ygoskill/tree/120898038d8d03dbf8dd88900e9397c279882064) | Yu-Gi-Oh! 和 YGOPro 技能树，新增卡组与历史材料，不同场景证据仍不齐 | 验收具体卡组推演和证据来源，记录可交付子范围 |
 | [ygocli](https://github.com/ZisIsNotZis/ygocli) | [9ae2adf9](https://github.com/ZisIsNotZis/ygocli/tree/9ae2adf9722a363f20c15a23e6320eedc2f9f4d5) | C++ 文本决斗程序、服务器和 MCP，最新提交加入新的 headless 层；未从干净检出验收完整对局 | 记录可复现依赖后实跑一局 |

@@ -16,9 +16,6 @@
 [submodule "backseat"]
 	path = backseat
 	url = https://github.com/ZisIsNotZis/backseat.git
-[submodule "danmaku"]
-	path = danmaku
-	url = https://github.com/ZisIsNotZis/danmaku.git
 [submodule "dinoseg"]
 	path = dinoseg
 	url = https://github.com/ZisIsNotZis/dinoseg.git
