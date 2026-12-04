@@ -106,9 +106,6 @@
 [submodule "ygocli"]
 	path = ygocli
 	url = https://github.com/ZisIsNotZis/ygocli.git
-[submodule "ygoimgen.sh"]
-	path = ygoimgen.sh
-	url = https://github.com/ZisIsNotZis/ygoimgen.sh.git
 [submodule "ygopromcp"]
 	path = ygopromcp
 	url = https://github.com/ZisIsNotZis/ygopromcp.git
