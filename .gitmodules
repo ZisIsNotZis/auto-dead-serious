@@ -25,9 +25,6 @@
 [submodule "dojo"]
 	path = dojo
 	url = https://github.com/ZisIsNotZis/dojo.git
-[submodule "expyssion"]
-	path = expyssion
-	url = https://github.com/ZisIsNotZis/expyssion.git
 [submodule "fat_kakeya_needle"]
 	path = fat_kakeya_needle
 	url = https://github.com/ZisIsNotZis/fat_kakeya_needle.git
