@@ -100,9 +100,6 @@
 [submodule "vibeos"]
 	path = vibeos
 	url = https://github.com/ZisIsNotZis/vibeos.git
-[submodule "ydkgen"]
-	path = ydkgen
-	url = https://github.com/ZisIsNotZis/ydkgen.git
 [submodule "ydkskill"]
 	path = ydkskill
 	url = https://github.com/ZisIsNotZis/ydkskill.git

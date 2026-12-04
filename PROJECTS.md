@@ -5,7 +5,7 @@
 
 [横向比较与历史评分](docs/result/catalogue-redesign/README.md) · [工作区和验收规则](WORKSPACE.md)
 
-共 120 项，25 项已验收完成，40 个子模块（含 3 个暂缓），其余保留历史或参考状态。
+共 120 项，26 项已验收完成，39 个子模块（含 3 个暂缓），其余保留历史或参考状态。
 
 ## 已验收完成
 
@@ -37,6 +37,7 @@
 | [cppBorrow](https://github.com/ZisIsNotZis/cppBorrow) | [53afa335](https://github.com/ZisIsNotZis/cppBorrow/blob/53afa3354edc7e004429b02269e678eae23c5d2d/COMPLETION.md) | 用户从匿名新检出按 [Quick Start](https://github.com/ZisIsNotZis/cppBorrow/blob/53afa3354edc7e004429b02269e678eae23c5d2d/README.md#usage) 得到 `42 7`；定向检查覆盖借用、转移和空包装器销毁。结案针只补文档，示例与实现不变。 | 实验性 C++ 所有权包装器。生命周期由调用者保证，空取值无检查，不是通用借用检查。 |
 | [cppChan](https://github.com/ZisIsNotZis/cppChan) | [d53b95c6](https://github.com/ZisIsNotZis/cppChan/blob/d53b95c6542a53913e502de7d7c772ef51c33374/COMPLETION.md) | 用户从匿名新检出跑[有界 Quick Start](https://github.com/ZisIsNotZis/cppChan/blob/d53b95c6542a53913e502de7d7c772ef51c33374/README.md#bounded-quick-start)，退出 0；独立复验读到 `17`、`29`、EOF，定向测试 4/4。 | 单翻译单元、容量大于 1、发送完成后关闭并排空；pipeline 仍属实验，未验零容量或 MPMC。 |
 | [danmaku](https://github.com/ZisIsNotZis/danmaku) | [5d03bdd0](https://github.com/ZisIsNotZis/danmaku/blob/5d03bdd0e14c4034054f264243de41534dfe4066/COMPLETION.md) | 用户验收 [X11 单条中文弹幕](https://github.com/ZisIsNotZis/danmaku/blob/5d03bdd0e14c4034054f264243de41534dfe4066/README.md#quick-start)；从匿名新检出在隔离 Xvfb/Openbox 与 `xcompmgr -n` 下复跑，中文可见、约 6 秒正常退出；隔离检查通过透明、置顶和单点左击穿透。 | 仅验收所列 X11 配置；`-a` 未通过透明检查，未验 Wayland、其他桌面组合或所有弹幕及点击位置。 |
+| [ydkgen](https://github.com/ZisIsNotZis/ydkgen) | [82bd3bb](https://github.com/ZisIsNotZis/ydkgen/blob/82bd3bb49e3dfde8099f9d7b502de2980f466700/COMPLETION.md) | 用户从匿名新检出按[公开 Quick Start](https://github.com/ZisIsNotZis/ydkgen/blob/82bd3bb49e3dfde8099f9d7b502de2980f466700/README.md#quick-start)实跑：固定 Model 0 在 CPU 生成 40 主／15 额外／0 副，独立 2026.10 TCG 校验通过；隔离 EDOPro 另存保留顺序，回读亦通过。结案提交只补 README 状态标记。 | 仅验收固定快照单副首用；需自备合法、精确匹配的外置输入。新用户取得全套输入及异机复跑未证，未验原生 CheckDeck、对局、强度或真实训练复现。 |
 
 ## 已验收阶段成果
 
@@ -87,7 +88,6 @@
 | [socraticMirror](https://github.com/ZisIsNotZis/socraticMirror) | [a132586b](https://github.com/ZisIsNotZis/socraticMirror/tree/a132586bd235918deae6ccfb37cbdb6f242ed2ae) | **已核对**：`truncate()` 后读 `last_nodes` 会拒并点名重算入口；截断→重算→读与不截断逐位相同；负控在旧代码上真红。**限制**：`tests/` 整目录未跟踪 ⇒ 这份“正式覆盖”在版本里不存在。 | 推进真实会话的自主性与洞察，不把引擎测通过等同真人价值。**一个必须修的产品缺陷（监督者裁定，不得作为已验收成果收）**：`resume` → `ready` → 宿主开新段 → 再补填上一段的评分时，那条未具名的评分**静默绑到新的一段的并被打成 `after_close=false`（预估）** —— 正是本片要防的误读，从本片开的推迟口子漏进来。宿主照 `ready` 往下走是最自然的默认行为，所以这不是边缘情况。已派 #4567：评分必须留在被评的那一段（或拒并告知），且回执不能“看起来很正常”。**独立性量具的判词**：T-1 的绿由 G0 单独承载（删掉兜底整段仍是 `green / G0-vacuous`）⇒ **T-1 对判别力没有贡献**；X1 换词直接漏判（`green, W=0`）、X3 正确答复误判红；P2 是独立成立的那一半。⇒ **第三笔钱不批**，除非先回答「旧动作由谁点名、点错怎么被发现」。**已判待做但未开**：`close` 之后的自评仍被 `no active episode` 拒，而报告要呈现「你的自评」—— 那是最自然的填写时机，属于需先提方案的产品裁定（已要它先写 5–10 行提案，不写代码）。行尾分歧 111/11（含作者未提交的 110/10）归主控，不得归一化。 |
 | [sys_gal](https://github.com/ZisIsNotZis/sys_gal) | [2e84584f](https://github.com/ZisIsNotZis/sys_gal/tree/2e84584f2854a3cd21ce616965b96e1d7ef1b13e) | 远端 v5 strict lint 通过并列出 9 个概念覆盖待补；4 个确定性回放测试通过。路线仍有三天责任追踪与十二天叙事长弧。 | 用独立轨迹验收角色选择、感知约束和长弧可重放。 |
 | [tiny-llm-eval-factors](https://github.com/ZisIsNotZis/tiny-llm-eval-factors)（`local_lm_research`） | [fd568179](https://github.com/ZisIsNotZis/tiny-llm-eval-factors/tree/fd568179a60dfb6b9d82d999a22c007da62b9b32) | 固定提交跑路由检查，77/77 个引用及 27/27 个路径解析。不仅已有首版报告，STATUS 还列出综合效应账与 GPU 阻塞未测范围。 | 继续不需 GPU 的 synth 对照，并保持未测项与实证分开。 |
-| [ydkgen](https://github.com/ZisIsNotZis/ydkgen) | [70d2de36](https://github.com/ZisIsNotZis/ydkgen/tree/70d2de36ceff4bf729e77ed46c57ff52f4ab86bd) | PyTorch 卡组生成与训练脚本；README 依赖外部模型和卡表，树无可复现测量及发布权重 | 恢复有出处的权重或最小离线端到端质量对照 |
 
 ## 暂缓的未完成项目
 
