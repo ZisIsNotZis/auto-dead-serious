@@ -5,7 +5,7 @@
 
 [横向比较与历史评分](docs/result/catalogue-redesign/README.md) · [工作区和验收规则](WORKSPACE.md)
 
-共 120 项，28 项已验收完成，37 个子模块（含 3 个暂缓），其余保留历史或参考状态。
+共 120 项，29 项已验收完成，36 个子模块（含 3 个暂缓），其余保留历史或参考状态。
 
 ## 已验收完成
 
@@ -40,6 +40,7 @@
 | [ydkgen](https://github.com/ZisIsNotZis/ydkgen) | [82bd3bb](https://github.com/ZisIsNotZis/ydkgen/blob/82bd3bb49e3dfde8099f9d7b502de2980f466700/COMPLETION.md) | 用户从匿名新检出按[公开 Quick Start](https://github.com/ZisIsNotZis/ydkgen/blob/82bd3bb49e3dfde8099f9d7b502de2980f466700/README.md#quick-start)实跑：固定 Model 0 在 CPU 生成 40 主／15 额外／0 副，独立 2026.10 TCG 校验通过；隔离 EDOPro 另存保留顺序，回读亦通过。结案提交只补 README 状态标记。 | 仅验收固定快照单副首用；需自备合法、精确匹配的外置输入。新用户取得全套输入及异机复跑未证，未验原生 CheckDeck、对局、强度或真实训练复现。 |
 | [ygoimgen.sh](https://github.com/ZisIsNotZis/ygoimgen.sh) | [0a4eec41](https://github.com/ZisIsNotZis/ygoimgen.sh/blob/0a4eec41b0d540cc6a7fe15bd2740b2312c68529/COMPLETION.md) | 用户验收 Demo Prism 成图；从匿名新检出按[公开 Quick Start](https://github.com/ZisIsNotZis/ygoimgen.sh/blob/0a4eec41b0d540cc6a7fe15bd2740b2312c68529/README.md#quick-start-render-demo-prism)，用自造数据和图在 Ubuntu WSL／ImageMagick 7 离线生成并解码 400×580 JPEG，核对三颗星、四色图和攻防。 | 仅一张合成普通怪兽；不随仓提供 `cards.cdb`，未验其他牌型、IM6 或原生 Windows。 |
 | [expyssion](https://github.com/ZisIsNotZis/expyssion) | [b5440930](https://github.com/ZisIsNotZis/expyssion/blob/b5440930783f7a0ca1129c1caefbff118a34072a/COMPLETION.md) | 用户从匿名新检出按[公开 Quick Start](https://github.com/ZisIsNotZis/expyssion/blob/b5440930783f7a0ca1129c1caefbff118a34072a/README.md#quick-start) 安装锁定依赖并得到 55；维护者另从相同运行时代码的公开针用原命令跑全套，WSL2／CPython 3.12.16 共 95 项通过。结案提交仅补文档。 | 冻结 v1；要求 Python 3.12+，向后兼容暂缓。使用同源预置缓存和 Linux 临时目录，未验冷缓存或其他平台。 |
+| [ydkskill](https://github.com/ZisIsNotZis/ydkskill) | [fd64ecb9](https://github.com/ZisIsNotZis/ydkskill/blob/fd64ecb9c4bff93904fa51efd730ba1ab85b0dd5/COMPLETION.md) | 用户从匿名新检出实跑[两项示例](https://github.com/ZisIsNotZis/ydkskill/blob/fd64ecb9c4bff93904fa51efd730ba1ab85b0dd5/README.md#try-the-two-examples-first)：合成开手仅换一张满足两条约束，KONAMI SD47 实时读出盒装主 40／额外 10／副 0。 | 仅两项牌组配位分析；不判断赛事合法性、最优构筑或 Combo。官方来源为外链，不随仓附快照。 |
 
 ## 已验收阶段成果
 
@@ -67,7 +68,6 @@
 | [iba.py](https://github.com/ZisIsNotZis/iba.py) | [99b29383](https://github.com/ZisIsNotZis/iba.py/tree/99b2938313efefb6e28149926ed0a14975d07538) | 普通 JSON 与 PDA2 子集双向转换，干净远端检出 28 项通过。保留小数秒精度，拒绝缺数据的截断文件和未知压缩，失败保留旧输出。 [复跑](https://github.com/ZisIsNotZis/iba.py/blob/99b2938313efefb6e28149926ed0a14975d07538/EVIDENCE.md) | 已具备 Analyzer CSV 对照命令，待获准环境核对自产文件与官方导出。当前调度槽让给下一项目。 |
 | [lmlayer](https://github.com/ZisIsNotZis/lmlayer) | [9131153](https://github.com/ZisIsNotZis/lmlayer/tree/9131153ede0714000e26a059b9cdb52856e7ebad) | 单应用私有部署已发布。通过真实 SDK 与回环网关验证双账户订单权限和流式转发，重启服务和 PostgreSQL 后原样读回各自历史与余额。 [复验](https://github.com/ZisIsNotZis/lmlayer/blob/9131153ede0714000e26a059b9cdb52856e7ebad/docs/evidence/private-deployment.md) | 当前宿主无容器引擎，镜像、卷重启与真实容器入口仍待验证；调度槽先交下一项目。 |
 | [greenlet_fiber](https://github.com/ZisIsNotZis/greenlet_fiber) | [a72519a4](https://github.com/ZisIsNotZis/greenlet_fiber/tree/a72519a4b0cde50f63b0339632fce166ffdbbed6) | 在独立环境执行 README 协作调度的两个 fiber，均按顺序输出；README 对抢占/切换明确提示仍需严谨测试、可能导致解释器崩溃。 | 以协作路径为最低验收范围，明确不安全抢占的支持边界。 |
-| [ydkskill](https://github.com/ZisIsNotZis/ydkskill) | [69455991](https://github.com/ZisIsNotZis/ydkskill/tree/69455991d7fd49e8a253a7e2a10f2084758e3c19) | 卡组构建和分析知识技能树，包含数据与验证工作说明 | 取公开样例从起始卡组到可核验分析，明确与 ygoskill 的范围 |
 | [ygoskill](https://github.com/ZisIsNotZis/ygoskill) | [12089803](https://github.com/ZisIsNotZis/ygoskill/tree/120898038d8d03dbf8dd88900e9397c279882064) | Yu-Gi-Oh! 和 YGOPro 技能树，新增卡组与历史材料，不同场景证据仍不齐 | 验收具体卡组推演和证据来源，记录可交付子范围 |
 | [ygocli](https://github.com/ZisIsNotZis/ygocli) | [9ae2adf9](https://github.com/ZisIsNotZis/ygocli/tree/9ae2adf9722a363f20c15a23e6320eedc2f9f4d5) | C++ 文本决斗程序、服务器和 MCP，最新提交加入新的 headless 层；未从干净检出验收完整对局 | 记录可复现依赖后实跑一局 |
 | [ygopromcp](https://github.com/ZisIsNotZis/ygopromcp) | [a05d4673](https://github.com/ZisIsNotZis/ygopromcp/tree/a05d4673145cf7d1d8cf9d70f47eb0d7ce6fe570) | 有自己的 MCP 控制面，README 仍有未验的回放与异常场景 | 以可恢复环境验收从连接到完成对局，厘清与 ygocli 的取舍 |
