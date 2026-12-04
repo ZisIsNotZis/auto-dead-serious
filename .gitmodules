@@ -103,6 +103,3 @@
 [submodule "ygopromcp"]
 	path = ygopromcp
 	url = https://github.com/ZisIsNotZis/ygopromcp.git
-[submodule "ygoskill"]
-	path = ygoskill
-	url = https://github.com/ZisIsNotZis/ygoskill.git
