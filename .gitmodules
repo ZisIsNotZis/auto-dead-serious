@@ -16,12 +16,6 @@
 [submodule "backseat"]
 	path = backseat
 	url = https://github.com/ZisIsNotZis/backseat.git
-[submodule "cppBorrow"]
-	path = cppBorrow
-	url = https://github.com/ZisIsNotZis/cppBorrow.git
-[submodule "cppChan"]
-	path = cppChan
-	url = https://github.com/ZisIsNotZis/cppChan.git
 [submodule "danmaku"]
 	path = danmaku
 	url = https://github.com/ZisIsNotZis/danmaku.git
@@ -46,9 +40,6 @@
 [submodule "greenlet_fiber"]
 	path = greenlet_fiber
 	url = https://github.com/ZisIsNotZis/greenlet_fiber.git
-[submodule "gu"]
-	path = gu
-	url = https://github.com/ZisIsNotZis/gu.git
 [submodule "helpagent"]
 	path = helpagent
 	url = https://github.com/ZisIsNotZis/helpagent.git
