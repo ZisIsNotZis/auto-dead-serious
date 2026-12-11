@@ -73,9 +73,6 @@
 [submodule "murderMysteryGame"]
 	path = murderMysteryGame
 	url = https://github.com/ZisIsNotZis/murderMysteryGame.git
-[submodule "mycar"]
-	path = mycar
-	url = https://github.com/ZisIsNotZis/mycar.git
 [submodule "nomos"]
 	path = nomos
 	url = https://github.com/ZisIsNotZis/nomos.git
