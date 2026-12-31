@@ -9,3 +9,7 @@ worktrees
 .env
 .env.*
 !.env.example
+
+# Machine-local project records and credentials
+/_local/
+/.praxis2/

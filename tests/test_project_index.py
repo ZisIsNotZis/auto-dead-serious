@@ -98,15 +98,15 @@ class ProjectIndexTest(unittest.TestCase):
             with self.subTest(section=name):
                 self.assertIn(name, anchors, f"detail link #{name} has no matching section")
 
-    def test_unfinished_projects_match_submodules_and_pins(self):
+    def test_active_projects_match_submodules_and_pins(self):
         text = (ROOT / "PROJECTS.md").read_text(encoding="utf-8")
         rows = ROW.findall(text)
         self.assertEqual(len(rows), len({url for url, _ in rows}), "Duplicate repository in PROJECTS.md")
 
-        current = text.split("## 进行中与待验收\n", 1)[1]
-        unfinished = current.split("## 历史归档与已被替代\n", 1)[0]
+        current = text.split("## 在研项目\n", 1)[1]
+        active = current.split("\n## ", 1)[0]
         expected = {}
-        for url, fields in ROW.findall(unfinished):
+        for url, fields in ROW.findall(active):
             match = PIN.match(fields)
             self.assertIsNotNone(match, f"Missing fixed version for {url}")
             pinned_repo, sha = match.groups()
@@ -133,17 +133,7 @@ class ProjectIndexTest(unittest.TestCase):
             declared[url] = links.pop(path)
         self.assertEqual(links, {}, "Gitlinks without a .gitmodules declaration")
 
-        # Every *unfinished* project must have a gitlink pinned to the sha its row names.
-        for url, sha in expected.items():
-            self.assertIn(url, declared, f"No gitlink for unfinished project {url}")
-            self.assertEqual(declared[url], sha, f"Gitlink for {url} disagrees with its pin")
-
-        # A project that finishes keeps its gitlink but moves out of the unfinished section.
-        # Its row is then checked by the COMPLETION-marker test instead, so what matters here
-        # is only that no gitlink belongs to a repository the index does not list at all.
-        listed = {url for url, _ in ROW.findall(text)}
-        for url in declared:
-            self.assertIn(url, listed, f"Gitlink for {url} but no row in PROJECTS.md")
+        self.assertEqual(declared, expected, "Active rows and gitlinks must agree exactly")
 
 
 if __name__ == "__main__":
