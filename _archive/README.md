@@ -1,6 +1,6 @@
 # 历史资料 · 被取代的 VIBE（2026-08-31 → 2026-12-31）
 
-2026-12-31 VIBE 重整之后，现行文档只有四个：[README.md](../README.md)、[INDEX.md](../INDEX.md)、[AGENTS.md](../AGENTS.md) 与本机的 `FACT.md`。此前版本里的下列内容**不再是现行知识**，但保留在 Git 历史中供查阅。
+2026-12-31 VIBE 重整之后，现行文档只有四个：[README.md](../README.md)、[INDEX.md](../INDEX.md)、[AGENTS.md](../AGENTS.md) 与 [FACT.md](../FACT.md)。此前版本里的下列内容**不再是现行知识**，但保留在 Git 历史中供查阅。
 
 ## 被取代的内容
 
@@ -25,7 +25,7 @@ git ls-tree -r --name-only 2182f32 | grep -E '^(_docs|_dashboard|_scripts|_tests
 git archive 2182f32 _docs _dashboard | tar -x -C /tmp/vibe-old        # 需要整棵旧目录时
 ```
 
-私有资料（`_local/`）从未进入 Git，仍在本机 `_local/` 下（例如 `closed-comp-preserved/`），不在本说明范围内。
+调查与恢复阶段的私人材料（`_local/`、私有归档）从未进入 Git，也不属于本仓库的知识资产；VIBE 的有效知识全部在 `INDEX.md` 与 `FACT.md` 里。
 
 ## 使用历史资料时
 

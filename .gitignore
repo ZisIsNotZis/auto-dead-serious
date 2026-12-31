@@ -10,9 +10,6 @@ worktrees
 .env.*
 !.env.example
 
-# Local-only full project facts (private details; never published)
-/FACT.md
-
 # Local runtime history and credentials
 .praxis2/
 /_local/

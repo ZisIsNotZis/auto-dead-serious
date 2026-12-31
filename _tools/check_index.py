@@ -7,7 +7,7 @@
 
 「按状态看」表（数量 + 项目列表）由各项目行的状态列生成，不是独立事实：
 改完某行的状态后跑一次 --fix 即可，不需要手改计数。
-只读 INDEX.md（以及本机存在时的 FACT.md），不改其他文件。
+只读 INDEX.md 与 FACT.md，不改其他文件。
 """
 from __future__ import annotations
 

@@ -1,11 +1,11 @@
 # VIBE 项目索引
 
-112 个项目对象的状态与处置。**这里回答「现在怎么样、要不要继续」**；每个项目「是什么、为什么存在、实际做了什么、证据在哪」在本地 `FACT.md` 的对应锚点（点名即链接）。
+112 个项目对象的状态与处置。**这里回答「现在怎么样、要不要继续」**；每个项目「是什么、为什么存在、实际做了什么、证据在哪」在 [FACT.md](FACT.md) 的对应锚点（点名即链接）。
 
 - 目前没有 `Active` 研发项目：`auto-dead-serious`（VIBE 本身）按需维护，其余 111 个都处于某种停止状态，**本表不启动任何研发**。
 - `Revisit` 与 `Pending Development` 只表示「值得再做的方向 / 有可自主完成的必要工作」，不表示现在就开工；接管顺序由你逐个决定。
 - `On Hold` 不等于有客观阻塞：处置栏开头用【待用户调度】【等新假设】【等训练资源】【等算力资源】【等前置项目】【等实际需求】写明各自缺的是什么。
-- 最后整理 2026-12-31。完整事实：`FACT.md`（本机，Git 忽略）。旧总索引、横向评分与 Studio：`_archive/README.md`。
+- 最后整理 2026-12-31（2027-01-01 最终整合并去敏）。完整事实：[FACT.md](FACT.md)（与本索引同仓公开）。旧总索引、横向评分与 Studio：`_archive/README.md`。
 
 ## 状态词
 
@@ -200,7 +200,7 @@
 
 ## H · 私人资料与非普通研发项目（5）— 状态 Private / Reference
 
-不适用普通软件项目的完成度标准；不审计、不主动研发、不产品化。**公开索引只给名称与中性描述，内容只在本机。**
+不适用普通软件项目的完成度标准；不审计、不主动研发、不产品化。**这里只给名称与中性描述，具体内容不进 VIBE，由各自的私有仓库负责。**
 
 | 项目 | 是什么 | 现在 | 状态 |
 |---|---|---|---|
@@ -216,15 +216,15 @@ VIBE 不是持续研发项目：本次重整完成后只在需要时维护知识
 
 | 项目 | 是什么 | 现在 | 状态 | 处置 |
 |---|---|---|---|---|
-| [auto-dead-serious](FACT.md#auto-dead-serious) | VIBE 组合本身：项目事实、状态索引与维护规则（此前还有总索引、横评打分与 Studio） | 2026-12-31 重整：仓库 `/mnt/d/vibe/auto-dead-serious`（origin GitHub `main`）；文档 = README / INDEX / AGENTS + 本地 FACT（另有私有归档）；旧总索引、评分与 Studio 见 `_archive/README.md` | Utility / On Demand | 稳定，按需维护：只做知识与状态追踪，不调度、不评分、不派工；本轮 SSOT 对齐后停止 |
+| [auto-dead-serious](FACT.md#auto-dead-serious) | VIBE 组合本身：项目事实、状态索引与维护规则（此前还有总索引、横评打分与 Studio） | 2027-01-01 定稿：仓库 `auto-dead-serious`（GitHub `main`）；文档 = README / INDEX / FACT / AGENTS，另有 `_tools/check_index.py`；旧总索引、评分与 Studio 见 `_archive/README.md` | Utility / On Demand | 稳定，按需维护：只做知识与状态追踪，不调度、不评分、不派工 |
 
 ---
 
-## 工作区（2026-12-31 整理后）
+## 工作区
 
-- **后续研发时使用的工作副本（`~/<repo>`）**：Revisit 中在 `~/chk` 的 8 个——onlybrains、dojo、praxis2、helpagent、autofe、flashdb、tiny-llm-eval-factors、auto_maintain_bench；Pending Development 的 3 个——semanticZoom、monopoly12、hypermaker。已从 `~/chk` 移到用户主目录；SSOT 修订已本地提交，未推送。
-- **`/mnt/d/vibe/<repo>` 的既有工作副本**：squish、pelican-lab、ergon、backseat、superindividual、socraticMirror（Revisit）；agentic-animation、learn_draw、noosphere、approvedByGod、nomos（On Hold 等）。未迁移。
-- **其余项目只保存在 GitHub**（私有的 H 组在私有远端；公开项目在各自公开远端）：本地无副本，需要时重新 clone（见 README 与各仓库远端）。`~/chk` 临时工作区已删除；完整事实库的私有归档在 `~/vibe-private/`。
+- **有后续研发价值的项目在作者本机有工作副本**：Revisit 的 onlybrains、dojo、praxis2、helpagent、autofe、flashdb、tiny-llm-eval-factors、auto_maintain_bench；Pending Development 的 semanticZoom、monopoly12、hypermaker；以及若干既有工作副本（squish、pelican-lab、ergon、backseat、superindividual、socraticMirror、agentic-animation、learn_draw、noosphere、approvedByGod、nomos 等）。SSOT 修订已本地提交、未推送。
+- **其余项目只保存在 GitHub**（私有的 H 组在私有远端；公开项目在各自公开远端）：本地无副本，需要时重新 clone。
+- VIBE 不记录机器专属路径，也不保存任何项目的代码；需要位置信息时看各项目自己的仓库。
 
 ---
 
