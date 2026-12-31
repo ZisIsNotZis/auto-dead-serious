@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """VIBE INDEX 自检：覆盖 112 个项目对象、状态计数与分组一致、锚点可解析。
 
-用法：python3 -B _tools/check_index.py
-只读 INDEX.md（以及本机存在时的 FACT.md），不改任何文件。
+用法：
+  python3 -B _tools/check_index.py         只读检查
+  python3 -B _tools/check_index.py --fix   先按各项目行的状态重写「按状态看」表，再检查
+
+「按状态看」表（数量 + 项目列表）由各项目行的状态列生成，不是独立事实：
+改完某行的状态后跑一次 --fix 即可，不需要手改计数。
+只读 INDEX.md（以及本机存在时的 FACT.md），不改其他文件。
 """
 from __future__ import annotations
 
@@ -53,16 +58,39 @@ def parse_summary(text: str):
     for line in text.splitlines():
         m = re.match(r"^\| ([A-Z][A-Za-z /]+?) \| (\d+) \| (.+) \|$", line)
         if m and m.group(1) in STATUSES:
-            keys = [k.strip() for k in m.group(3).split("、")]
+            keys = [] if m.group(3) == "—" else [k.strip() for k in m.group(3).split("、")]
             out[m.group(1)] = (int(m.group(2)), keys)
     return out
 
 
+def render_summary(rows) -> str:
+    lines = ["| 状态 | 数量 | 项目 |", "|---|---:|---|"]
+    for s in STATUSES:
+        keys = [k for _, k, st in rows if st == s]
+        lines.append(f"| {s} | {len(keys)} | {'、'.join(keys) if keys else '—'} |")
+    return "\n".join(lines)
+
+
+def fix(text: str, rows) -> str:
+    table = render_summary(rows)
+    pat = re.compile(r"(## 按状态看\n\n)(\| 状态 \| 数量 \| 项目 \|\n\|---\|---:\|---\|\n.*?)(\n\n合计)", re.S)
+    if not pat.search(text):
+        raise SystemExit("cannot locate 按状态看 table")
+    return pat.sub(lambda m: m.group(1) + table + m.group(3), text, count=1)
+
+
 def main() -> int:
+    do_fix = "--fix" in sys.argv[1:]
     text = INDEX.read_text(encoding="utf-8")
+    rows = parse_rows(text)
+    if do_fix:
+        new = fix(text, rows)
+        if new != text:
+            INDEX.write_text(new, encoding="utf-8")
+            text = new
+            print("fixed 按状态看 table")
     errors = []
 
-    rows = parse_rows(text)
     keys = [k for _, k, _ in rows]
     if len(keys) != EXPECTED_TOTAL:
         errors.append(f"rows = {len(keys)}, expected {EXPECTED_TOTAL}")

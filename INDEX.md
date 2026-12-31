@@ -2,22 +2,23 @@
 
 112 个项目对象的状态与处置。**这里回答「现在怎么样、要不要继续」**；每个项目「是什么、为什么存在、实际做了什么、证据在哪」在本地 `FACT.md` 的对应锚点（点名即链接）。
 
-- 只有 `auto-dead-serious`（VIBE 本身）是 **Active**。其余 111 个都处于某种停止状态，**本表不启动任何研发**。
+- 目前没有 `Active` 研发项目：`auto-dead-serious`（VIBE 本身）按需维护，其余 111 个都处于某种停止状态，**本表不启动任何研发**。
 - `Revisit` 与 `Pending Development` 只表示「值得再做的方向 / 有可自主完成的必要工作」，不表示现在就开工；接管顺序由你逐个决定。
+- `On Hold` 不等于有客观阻塞：处置栏开头用【待用户调度】【等新假设】【等训练资源】【等算力资源】【等前置项目】【等实际需求】写明各自缺的是什么。
 - 最后整理 2026-12-31。完整事实：`FACT.md`（本机，Git 忽略）。旧总索引、横向评分与 Studio：`_archive/README.md`。
 
 ## 状态词
 
 | 状态 | 含义 |
 |---|---|
-| **Active** | 当前明确正在推进 |
+| **Active** | 当前明确正在推进（当前没有） |
 | **Revisit** | 值得重新接管或审视方向（不是现在开工） |
 | **Pending Development** | 存在明确、有价值、可以自主完成的后续工作（不是现在开工） |
 | **Ready for Human** | 已达合理体验条件，剩余价值主要来自真人试玩 / 试用 / 阅读 |
 | **Fair Enough** | 已有足够成果，当前无需继续 |
-| **On Hold** | 有研究价值，但等待算力、资源、前置项目或新假设 |
+| **On Hold** | 有研究价值，当前尚未启动；处置栏用【】标明在等什么：待用户调度 / 等新假设 / 等训练或算力资源 / 等前置项目 / 等实际需求 |
 | **Research Concluded** | 当前研究阶段已合理结束（含负结果）；有新机制再开 |
-| **Utility / On Demand** | 实用工具，仅在实际需要时维护 |
+| **Utility / On Demand** | 实用工具或稳定的知识/基础设施，仅在实际需要时按需维护 |
 | **Historical** | 历史实验、前身，或已被继承 |
 | **Casual** | 娱乐、一次性实验或低重要性项目 |
 | **Private / Reference** | 私人资料、想法集合或参考资产 |
@@ -26,19 +27,19 @@
 
 | 状态 | 数量 | 项目 |
 |---|---:|---|
-| Active | 1 | auto-dead-serious |
+| Active | 0 | — |
 | Revisit | 14 | squish、onlybrains、dojo、pelican-lab、praxis2、ergon、backseat、helpagent、autofe、superindividual、flashdb、tiny-llm-eval-factors、auto_maintain_bench、socraticMirror |
 | Pending Development | 3 | semanticZoom、monopoly12、hypermaker |
 | Ready for Human | 8 | justShutItDown、saturationPoint、iron-meridian、monoploy11、murderMysteryGame、suzhou-drive、petfleet、TokenQR |
-| Fair Enough | 15 | cross、fat_kakeya_needle、deepinfers、qwen4-decision-readout、cov7segDsp、menuMatrix、pingpong2、goSeamCarve、agent.sh、expyssion、danmaku、lmchk、aps、interior-design、mycar |
-| On Hold | 22 | agentic-animation、learn_draw、noosphere、approvedByGod、agentworld、dimentionalTypography、nomos、pathlm、vibeos、sys_gal、gentimebranch、safeagent、llm-capability-atlas、sys_gal_rt、usvg、ydkgen、greenlet_fiber、timetable、tutor_private、resume_improve_loop、resume_img_gen、wafer-thermal-calibration |
+| Fair Enough | 15 | aps、interior-design、mycar、cross、fat_kakeya_needle、deepinfers、qwen4-decision-readout、cov7segDsp、menuMatrix、pingpong2、goSeamCarve、agent.sh、expyssion、danmaku、lmchk |
+| On Hold | 22 | agentic-animation、learn_draw、noosphere、approvedByGod、agentworld、dimentionalTypography、nomos、pathlm、vibeos、sys_gal、gentimebranch、safeagent、llm-capability-atlas、wafer-thermal-calibration、sys_gal_rt、usvg、ydkgen、greenlet_fiber、timetable、tutor_private、resume_improve_loop、resume_img_gen |
 | Research Concluded | 2 | monoshot、gemmNn |
-| Utility / On Demand | 17 | qwen4、raid_calc、iba.py、asyncs7.py、dinov23.cpp.py、dinoseg、pushbus、hfget、pi-keys、litellmgen、agent.js、lmlayer、ygoskill、ydkskill、ygocli、ygopromcp、ygoimgen.sh |
-| Historical | 14 | agent-policy、agent.my、nn、jpi.fe、ygoDocGen、ygodoc.py、cppChan、cppBorrow、cppTest、myminio、myminio2、retnet、seq_autoenc、dino.py |
+| Utility / On Demand | 18 | qwen4、agent.js、lmlayer、raid_calc、iba.py、asyncs7.py、dinov23.cpp.py、dinoseg、pushbus、hfget、pi-keys、litellmgen、ygoskill、ydkskill、ygocli、ygopromcp、ygoimgen.sh、auto-dead-serious |
+| Historical | 14 | ygoDocGen、ygodoc.py、cppChan、cppBorrow、cppTest、myminio、myminio2、retnet、seq_autoenc、dino.py、agent-policy、agent.my、nn、jpi.fe |
 | Casual | 11 | bikeOnPelican、pelican_bike、huaqiang_game、huaqiang_video、horse_video、gu、dcg、npchallenge、lm_paper_test、send_teams、mux |
 | Private / Reference | 5 | personalMemory、resume_private、colleague_private、my、ideas |
 
-合计 112。**有可自主完成的必要工作**的只有 3 个（Pending Development）；**等待真人体验**的 8 个；**等待资源或新条件**的 22 个（On Hold）与 2 个阶段已结束（Research Concluded）；其余是已足够、按需维护、历史、娱乐与私人项目。
+合计 112（上表由 `_tools/check_index.py --fix` 从各项目行生成）。**有可自主完成的必要工作**的是 Pending Development；**等待真人体验**的是 Ready for Human；On Hold 与 Research Concluded 是有研究价值但当前不推进的；其余是已足够、按需维护、历史、娱乐与私人项目。
 
 ---
 
@@ -69,22 +70,22 @@
 
 | 项目 | 是什么 | 现在 | 状态 | 处置 / 停因 |
 |---|---|---|---|---|
-| [Agentic-animation](FACT.md#agentic-animation) | 让小模型自己写出并演出中文沙雕动画的可复用能力（不是动画工具链本身） | 工具链齐（episode.yml、物理马达、skills）；有 4 部成片（约 54 s 等）；AGENTS 自述「独立制作能力未通过」 | On Hold | 核心目标是商业级沙雕动画的自主创作；方向保留，等新能力假设与资源 |
-| [Learn_draw](FACT.md#learn_draw) | 研究弱 VLM 能否真正学会画画：把绘画写成可复现的程序化技能 | 工具链齐全 + 离线画册；没有训练权重，整体未通过 | On Hold | 核心是中小模型获得艺术创作能力，不以绘图设施建设代替学习研究 |
-| [Noosphere](FACT.md#noosphere) | 一群同模型、无工具、无任务的 AI 在群里能否自发形成关系、文化与可积累的知识 | 九组 Agora 全部跑完（74,919 条公开消息，约 3.17e9 tokens）；「长期有组织积累」未证实、896 维终验未完成 | On Hold | 已有丰富实验资产，值得进一步理解群体认知动力学 |
-| [ApprovedByGod](FACT.md#approvedByGod) | 极简事件驱动的裁决式世界模拟：六个本地小模型提案，裁判单字母裁定 + 必要时 Design | 可运行 src/sim + 118 个测试 + 63 个运行目录；HANDOFF 写明实验已停 | On Hold | 保留目标驱动的 Agent 世界演化，以及裁判 Harness 的成本与质量研究 |
-| [AgentWorld](FACT.md#agentworld) | 事件驱动文明模拟器：廉价确定性脚本撑日常，模型只花在可能改变文明级结果的决策点 | 三分支状态易混（feature / master / 12-31 archive）；12 月村落代码与私有回放包未发布 | On Hold | 原始机制（运行时演化、遗传）未实现；有价值，未来有条件再继续 |
-| [DimentionalTypography](FACT.md#dimentionalTypography) | 把文字与几何对象当作可做数学运算的几何对象：笛卡尔积升维再降维 | 82 文件、20 模块 3,615 行；ERRATA 与 GENERALIZATION 等数学文档 | On Hold | 已有数学与几何成果，核心问题仍具探索价值 |
+| [Agentic-animation](FACT.md#agentic-animation) | 让小模型自己写出并演出中文沙雕动画的可复用能力（不是动画工具链本身） | 工具链齐（episode.yml、物理马达、skills）；有 4 部成片（约 54 s 等）；AGENTS 自述「独立制作能力未通过」 | On Hold | 【等新假设与资源】核心目标是商业级沙雕动画的自主创作；方向保留，等新能力假设与资源 |
+| [Learn_draw](FACT.md#learn_draw) | 研究弱 VLM 能否真正学会画画：把绘画写成可复现的程序化技能 | 工具链齐全 + 离线画册；没有训练权重，整体未通过 | On Hold | 【等新假设与资源】核心是中小模型获得艺术创作能力，不以绘图设施建设代替学习研究 |
+| [Noosphere](FACT.md#noosphere) | 一群同模型、无工具、无任务的 AI 在群里能否自发形成关系、文化与可积累的知识 | 九组 Agora 全部跑完（74,919 条公开消息，约 3.17e9 tokens）；「长期有组织积累」未证实、896 维终验未完成 | On Hold | 【等新假设】已有丰富实验资产，值得进一步理解群体认知动力学 |
+| [ApprovedByGod](FACT.md#approvedByGod) | 极简事件驱动的裁决式世界模拟：六个本地小模型提案，裁判单字母裁定 + 必要时 Design | 可运行 src/sim + 118 个测试 + 63 个运行目录；HANDOFF 写明实验已停 | On Hold | 【等新假设】保留目标驱动的 Agent 世界演化，以及裁判 Harness 的成本与质量研究 |
+| [AgentWorld](FACT.md#agentworld) | 事件驱动文明模拟器：廉价确定性脚本撑日常，模型只花在可能改变文明级结果的决策点 | 三分支状态易混（feature / master / 12-31 archive）；12 月村落代码与私有回放包未发布 | On Hold | 【等新假设】原始机制（运行时演化、遗传）未实现；有价值，未来有条件再继续 |
+| [DimentionalTypography](FACT.md#dimentionalTypography) | 把文字与几何对象当作可做数学运算的几何对象：笛卡尔积升维再降维 | 82 文件、20 模块 3,615 行；ERRATA 与 GENERALIZATION 等数学文档 | On Hold | 【等新假设】已有数学与几何成果，核心问题仍具探索价值 |
 | [Monoshot](FACT.md#monoshot) | 一次独立模型推理能完成多少真实工作，以及为此从零造的最小 Agent Harness | harness 约 2.7k 行 + 7 个 suites；核心问题未答（泛化增益为 0）；Wave 21–24 的 SSOT 未统一 | Research Concluded | 已有大量成果；不重复相同实验，有新机制或新假设再推进 |
 | [GemmNn](FACT.md#gemmNn) | 把连接算子与聚合算子定义在 [0,1] 上的有界代数神经网络研究 | 代码 + 62 个实验脚本 + 11 篇 theory + 11 篇报告；入口 advantage_verdict | Research Concluded | 已有有价值的数学结果与负结果；有新的代数结构或研究假设时再继续 |
-| [Nomos](FACT.md#nomos) | 把用户 264 叶的个人操作法（AGENTS.yaml）用真实处境 SFT 压进 Qwen3.5-2B 的 4-bit 权重 | 研究暂停；正式版权重缺失不可恢复；文档、证据与纯 CPU 复算脚本都在 | On Hold | 有价值的 Policy 内化研究，受训练资源与实验条件限制 |
-| [PathLM](FACT.md#pathlm) | 把 decoder-only LM 重解成同空间潜变量序列模型 + 弹性算力路径（46 项研究） | 19 完成 / 8 否证 / 9 进行中 / 10 未开始；旗舰 early exit 被否证；10 项被 GPU 门住 | On Hold | 保留架构研究、理论积累与负结果，有合理训练资源时再继续 |
-| [VibeOS](FACT.md#vibeos) | 生成式 / 想象中的浏览器桌面操作系统：用户要的东西还不存在，就当场生成 | server 约 25 个 TS 文件 + web 2174 行 + world 40 个 HTML / 39 个应用；版本 0.1.0、无 tag | On Hold | 有研究与产品价值的构想；生成可靠性与对照实验未做，当前停 |
-| [Sys_gal](FACT.md#sys_gal) | 可复现的中文叙事模拟实验室：显式规则的客观世界 + 只看得到自己那份信息的自主角色 | 989 个测试、69 份运行轨迹；主线仍写「十二日未证明」 | On Hold | 保留自主角色、客观世界与因果一致故事涌现的研究目标 |
+| [Nomos](FACT.md#nomos) | 把用户 264 叶的个人操作法（AGENTS.yaml）用真实处境 SFT 压进 Qwen3.5-2B 的 4-bit 权重 | 研究暂停；正式版权重缺失不可恢复；文档、证据与纯 CPU 复算脚本都在 | On Hold | 【等训练资源】有价值的 Policy 内化研究，受训练资源与实验条件限制 |
+| [PathLM](FACT.md#pathlm) | 把 decoder-only LM 重解成同空间潜变量序列模型 + 弹性算力路径（46 项研究） | 19 完成 / 8 否证 / 9 进行中 / 10 未开始；旗舰 early exit 被否证；10 项被 GPU 门住 | On Hold | 【等训练资源】保留架构研究、理论积累与负结果，有合理训练资源时再继续 |
+| [VibeOS](FACT.md#vibeos) | 生成式 / 想象中的浏览器桌面操作系统：用户要的东西还不存在，就当场生成 | server 约 25 个 TS 文件 + web 2174 行 + world 40 个 HTML / 39 个应用；版本 0.1.0、无 tag | On Hold | 【待用户调度】有研究与产品价值的构想；生成可靠性与对照实验未做，当前停 |
+| [Sys_gal](FACT.md#sys_gal) | 可复现的中文叙事模拟实验室：显式规则的客观世界 + 只看得到自己那份信息的自主角色 | 989 个测试、69 份运行轨迹；主线仍写「十二日未证明」 | On Hold | 【待用户调度】保留自主角色、客观世界与因果一致故事涌现的研究目标 |
 | [Qwen4](FACT.md#qwen4) | 为真实 Coding / Agent 负载的本地 MoE 大模型找一套优雅、普适、自适应的推理服务配置 | 生产配置已部署（NVFP4、262k 上下文、cache 与调度参数钉死）；HEAD 干净已推送 | Utility / On Demand | 已有实际部署研究成果，按真实本地推理需求持续推进 |
-| [Gentimebranch](FACT.md#gentimebranch) | 生成期间让同一模型分叉出多条短续写，由 Harness 选用或验证 | 111 文件单 commit；study/ 约 60 个 py + SSOT / WAVEFRONT 等研究文档；results 只剩 4 个文件 | On Hold | 保留生成期间子推理与分支机制的研究价值 |
-| [SafeAgent](FACT.md#safeagent) | 安全使用可能怀有恶意的 Agent：风险倡议 + 可运行的证明携带策略层 | Lean 221 行（无 sorry）+ 引擎 682 行 + 668 KB 倡议 PDF；只支持受限 Python 片段，生产未做 | On Hold | 保留恶意 Agent 的可约束使用、追踪与递归证明研究 |
-| [LLM Capability Atlas](FACT.md#llm-capability-atlas) | 把公开 benchmark 成绩拟合到统一潜变量量表，比较没有共同基准的模型 | 8 commit、REPORT §1–7、350 个模型矩阵；数据停在 12-04，周更从未跑 | On Hold | 保留跨 benchmark 模型能力比较与潜变量分析研究 |
+| [Gentimebranch](FACT.md#gentimebranch) | 生成期间让同一模型分叉出多条短续写，由 Harness 选用或验证 | 111 文件单 commit；study/ 约 60 个 py + SSOT / WAVEFRONT 等研究文档；results 只剩 4 个文件 | On Hold | 【待用户调度】保留生成期间子推理与分支机制的研究价值 |
+| [SafeAgent](FACT.md#safeagent) | 安全使用可能怀有恶意的 Agent：风险倡议 + 可运行的证明携带策略层 | Lean 221 行（无 sorry）+ 引擎 682 行 + 668 KB 倡议 PDF；只支持受限 Python 片段，生产未做 | On Hold | 【待用户调度】保留恶意 Agent 的可约束使用、追踪与递归证明研究 |
+| [LLM Capability Atlas](FACT.md#llm-capability-atlas) | 把公开 benchmark 成绩拟合到统一潜变量量表，比较没有共同基准的模型 | 8 commit、REPORT §1–7、350 个模型矩阵；数据停在 12-04，周更从未跑 | On Hold | 【待用户调度】保留跨 benchmark 模型能力比较与潜变量分析研究 |
 
 ## C · 产品、游戏、创作与设计（16）
 
@@ -123,7 +124,7 @@
 | [MenuMatrix](FACT.md#menuMatrix) | 以 5×5 中文菜单方阵谜题为载体的多语义目标组合思考实验 | 单 commit、13 节长文、无代码 | Fair Enough | 保留组合理论文章，不要求解开原始菜单谜题 |
 | [Pingpong2](FACT.md#pingpong2) | 球台面积加倍 + 落台次数序列整体 +1 的纯规则思想实验 + 可玩页面 | play.html 2,636 行单文件 canvas 游戏（引擎 + 规划器） | Fair Enough | 保留规则与设计实验，不强行扩为成熟游戏 |
 | [Raid_calc](FACT.md#raid_calc) | 单文件离线浏览器计算器：任意嵌套存储池树的期望数据丢失与 CTMC | raid-calc.html 213 KB 可直接开；111 项测试、53 项 Chromium 检查（上轮） | Utility / On Demand | 实用计算工具，够用即可 |
-| [Wafer-thermal-calibration](FACT.md#wafer-thermal-calibration) | 低精度低稳定加热盘的离线开环温度校准算法与实验台记录 | 单 commit、无测试：disk.py 121 行 + 2 个 notebook + 4 个 memmap | On Hold | 按真实工业需求推进 |
+| [Wafer-thermal-calibration](FACT.md#wafer-thermal-calibration) | 低精度低稳定加热盘的离线开环温度校准算法与实验台记录 | 单 commit、无测试：disk.py 121 行 + 2 个 notebook + 4 个 memmap | On Hold | 【等实际需求】按真实工业需求推进 |
 | [Iba.py](FACT.md#iba.py) | 纯 Python 的 ibaAnalyzer `.dat` 历史数据 JSON ⇄ .dat 读写 | 单文件零依赖；29 项测试通过；PDA2 3.2 RLE 子集双向转换 | Utility / On Demand | 已有与 IBA Analyzer 互操作的价值，按需维护 |
 | [Asyncs7.py](FACT.md#asyncs7.py) | 不依赖 Snap7 的极简 asyncio S7（西门子 PLC）客户端 | 0.3.1：480 行 + 23 项测试 | Utility / On Demand | 保留性能研究与 S7 Client 实现，按需维护 |
 | [Dinov23.cpp.py](FACT.md#dinov23.cpp.py) | 用 Python + ggml FFI 手写计算图，直接跑 DINOv2 / DINOv3 | gg.py 607 行 + dinov2 / dinov3 系列 + example + tests | Utility / On Demand | 保留独立实现，按需维护 |
@@ -142,9 +143,9 @@
 
 | 项目 | 是什么 | 现在 | 状态 | 处置 / 停因 |
 |---|---|---|---|---|
-| [Sys_gal_rt](FACT.md#sys_gal_rt) | Sys_gal 的实时化设计稿：世界时钟从回合制改为 `worldtime = factor(t) × wallclock` 一类模型 | 9 文件 30 KB 纯设计稿，零代码零测试 | On Hold | 等待 Sys_gal 本身的研究进展 |
-| [USVG](FACT.md#usvg) | 为 image→SVG 设计的极小、严格、可被语言模型直接吐出的 1024-token 类型化 IR | svg_ir 包（严格 parser / serializer / tokenizer）+ spec SSOT + SYNTAX.md | On Hold | 用户已主动停止训练，不强行恢复 |
-| [Ydkgen](FACT.md#ydkgen) | 纯 PyTorch 从零训练的因果 Transformer，专门生成游戏王 .ydk 牌表 | main 约 1.7k 行；Model 0 固定快照可从 CPU 生成 40 主 / 15 额外 / 0 副并通过 2026.10 校验 | On Hold | 有算力资源及实际研究兴趣时再继续 |
+| [Sys_gal_rt](FACT.md#sys_gal_rt) | Sys_gal 的实时化设计稿：世界时钟从回合制改为 `worldtime = factor(t) × wallclock` 一类模型 | 9 文件 30 KB 纯设计稿，零代码零测试 | On Hold | 【等前置项目】等待 Sys_gal 本身的研究进展 |
+| [USVG](FACT.md#usvg) | 为 image→SVG 设计的极小、严格、可被语言模型直接吐出的 1024-token 类型化 IR | svg_ir 包（严格 parser / serializer / tokenizer）+ spec SSOT + SYNTAX.md | On Hold | 【待用户调度】用户已主动停止训练，不强行恢复 |
+| [Ydkgen](FACT.md#ydkgen) | 纯 PyTorch 从零训练的因果 Transformer，专门生成游戏王 .ydk 牌表 | main 约 1.7k 行；Model 0 固定快照可从 CPU 生成 40 主 / 15 额外 / 0 副并通过 2026.10 校验 | On Hold | 【等算力资源】有算力资源及实际研究兴趣时再继续 |
 | [Ygoskill](FACT.md#ygoskill) | 给 Agent 用的游戏王知识技能树（markdown SKILL + deck 归档） | 226 文件；198 篇 markdown 约 1.48 万行 + 18 个 py | Utility / On Demand | 按实际游戏王 Agent 需求推进 |
 | [Ydkskill](FACT.md#ydkskill) | 给编码 Agent 的《游戏王》组卡 skill 包（ydk 校验与展开） | skills/ygo-deck：SKILL.md 285 行 + references 16 文件 + ydkcheck.py 780 行 | Utility / On Demand | 保留与 Ygoskill 的关系，未来按需整理 |
 | [Ygocli](FACT.md#ygocli) | 把 YGOPro 决斗做成纯文本、可编程、供 AI 用的客户端 | src/proto 约 2,271 行（172 个 case）、6 个工具；现为依附 ygopromcp 的无头 MCP 客户端 | Utility / On Demand | 保留现有资产，按需处理与 Ygopromcp 的关系 |
@@ -152,19 +153,19 @@
 | [Ygoimgen.sh](FACT.md#ygoimgen.sh) | Bash + sqlite3 + ImageMagick 的游戏王卡图合成脚本 | gen.sh 74 行 + 51 张 textures + demo 与四段断言 | Utility / On Demand | 老工具，按需修复 |
 | [YgoDocGen](FACT.md#ygoDocGen) | 从 ocgcore 的 Lua 绑定源码生成 API 文档与补全（v2.0.0） | ygoDocGen.py 1,573 行 + 948 行测试 + legacy v1 | Historical | 历史工具，按需维护 |
 | [Ygodoc.py](FACT.md#ygodoc.py) | 84 行零依赖脚本：扫 ocgcore C++ 生成 609 行签名与 Sublime 补全 | 5 个文件，609 行输出已入库 | Historical | 历史工具，按需维护 |
-| [Greenlet_fiber](FACT.md#greenlet_fiber) | 用 greenlet 在单线程里造协作式 fiber；原本还想要三条抢占路线 | 只剩协作式调度器 131 行 + example + tests；抢占三条路线 12-15 被删 | On Hold | 保留抢占机制的原始研究方向，但不紧迫 |
+| [Greenlet_fiber](FACT.md#greenlet_fiber) | 用 greenlet 在单线程里造协作式 fiber；原本还想要三条抢占路线 | 只剩协作式调度器 131 行 + example + tests；抢占三条路线 12-15 被删 | On Hold | 【待用户调度】保留抢占机制的原始研究方向，但不紧迫 |
 | [CppChan](FACT.md#cppChan) | 单头文件 C++11 版 Go 风格 channel | chan.hpp 104 行 + bounded_close 测试；容量 > 1、发送后关闭并排空 | Historical | 历史实现实验，不强行补齐所有语义 |
 | [CppBorrow](FACT.md#cppBorrow) | 2017 年把 Rust 式所有权 / 借用纪律搬进 C++ 的小实验 | borrow.hpp 33 行 + 示例输出 `42 7` + check.sh | Historical | 历史实现实验，不强行实现完整 Rust Borrow 系统 |
 | [CppTest](FACT.md#cppTest) | 让编译器支持单元测试的小实验（函数旁写测试，脚本驱动） | cppTest.sh 861 行 + selfcheck.sh 373 行 + 2017 示例 | Historical | 历史实验，保留即可 |
-| [Timetable](FACT.md#timetable) | 单机只追加的传感器时序存储实验（每 1024 行分块 + 多项式拟合 + 残差） | 7 个模块 + 589 行测试 | On Hold | 实时数据库 Demo，有新的研究动机再继续 |
+| [Timetable](FACT.md#timetable) | 单机只追加的传感器时序存储实验（每 1024 行分块 + 多项式拟合 + 残差） | 7 个模块 + 589 行测试 | On Hold | 【等新假设】实时数据库 Demo，有新的研究动机再继续 |
 | [Myminio](FACT.md#myminio) | Python + NumPy 从零手写对象存储（第一代：本地分片 + 纠删码） | ec4.py 可用（15 项 smoke 通过）；s3svr.py 半成品 | Historical | 历史实现实验 |
 | [Myminio2](FACT.md#myminio2) | 第二代：把自写的 MinIO 类对象存储搬到裸 socket + 手写 HTTP | 764 行；myhttp.py 有 IndentationError，按提交状态跑不起来 | Historical | 历史实现实验 |
 | [Retnet](FACT.md#retnet) | 手搓 Retentive Network 的 retention mixer 等机制 | 28 个 notebook 约 7.1k 行 + nn.py / nnn.py；全部 cell 无输出 | Historical | 历史神经网络实验 |
 | [Seq_autoenc](FACT.md#seq_autoenc) | 多尺度序列自编码器实验集（12 个 notebook） | 12 个 notebook，0 输出，主 notebook 不能从头跑 | Historical | 原始研究动机已不清晰，不需要主动恢复研发 |
 | [Dino.py](FACT.md#dino.py) | 用 ggml FFI 手写计算图直接跑 DINOv2 / DINOv3（早期版） | 10 个 py（含 4 个转换脚本）+ 中英 README；无测试无结果 | Historical | 可能与更新实现重复，保留即可 |
-| [Tutor_private](FACT.md#tutor_private) | 视频教程制作工作流（后来收窄为 programming 录屏） | 材料与约定见 FACT 条目 | On Hold | 有真实视频教程需求再继续 |
-| [Resume_improve_loop](FACT.md#resume_improve_loop) | 9 个互不可见、角色各异的 reviewer 反复评审简历并同口径打分 | loop.py 283 行 + 9 个 persona + 38 行测试；仓内无任何真实评审产物 | On Hold | 有真实求职需求再继续 |
-| [Resume_img_gen](FACT.md#resume_img_gen) | 把简历转成海报式图片模板的生成器 | 三阶段交付已实跑：HTML、1760×2400 PNG 与 PDF 样例 | On Hold | 有真实简历设计需求再继续 |
+| [Tutor_private](FACT.md#tutor_private) | 视频教程制作工作流（后来收窄为 programming 录屏） | 材料与约定见 FACT 条目 | On Hold | 【等实际需求】有真实视频教程需求再继续 |
+| [Resume_improve_loop](FACT.md#resume_improve_loop) | 9 个互不可见、角色各异的 reviewer 反复评审简历并同口径打分 | loop.py 283 行 + 9 个 persona + 38 行测试；仓内无任何真实评审产物 | On Hold | 【等实际需求】有真实求职需求再继续 |
+| [Resume_img_gen](FACT.md#resume_img_gen) | 把简历转成海报式图片模板的生成器 | 三阶段交付已实跑：HTML、1760×2400 PNG 与 PDF 样例 | On Hold | 【等实际需求】有真实简历设计需求再继续 |
 | [Danmaku](FACT.md#danmaku) | Linux/X11 桌面弹幕（透明、置顶、点击穿透）渲染引擎 | 已冻结的完成态小工具：danmaku_engine.py 291 行 + 测试 + 样例 | Fair Enough | 保留娱乐价值及可能复用的技术资产 |
 | [Lmchk](FACT.md#lmchk) | 把源码全文交给大模型，用受语法约束的结构化输出给出问题清单 | review.py 158 行 + schema→BNF + 恢复测试 + dashboard.html | Fair Enough | 简单代码审计 Demo；未来按需清理无关的 Linux 耦合描述 |
 
@@ -209,11 +210,13 @@
 | [my](FACT.md#my) | 个人 scratch 工作目录的一次性快照（私有仓库，2026-11-23） | 私有；单 commit 快照，保留早期动机文献 | Private / Reference |
 | [ideas](FACT.md#ideas) | 个人想法收集区（21 篇 design + 16 篇 notes，零代码） | 已封存；不要求转化为研究项目 | Private / Reference |
 
-## I · VIBE 本身（1）— 状态 Active
+## I · VIBE 本身（1）— 状态 Utility / On Demand（按需维护）
+
+VIBE 不是持续研发项目：本次重整完成后只在需要时维护知识、状态与文档。
 
 | 项目 | 是什么 | 现在 | 状态 | 处置 |
 |---|---|---|---|---|
-| [auto-dead-serious](FACT.md#auto-dead-serious) | VIBE 组合本身：项目事实、状态索引与维护规则（此前还有总索引、横评打分与 Studio） | 2026-12-31 重整：仓库回到 `/mnt/d/vibe/auto-dead-serious`（origin GitHub `main` → 本地提交）；文档 = README / INDEX / AGENTS + 本地 FACT；旧总索引、评分与 Studio 移入 `_archive/README.md` | Active | 唯一维护中的项目：只做知识与状态追踪，不调度、不评分、不派工 |
+| [auto-dead-serious](FACT.md#auto-dead-serious) | VIBE 组合本身：项目事实、状态索引与维护规则（此前还有总索引、横评打分与 Studio） | 2026-12-31 重整：仓库 `/mnt/d/vibe/auto-dead-serious`（origin GitHub `main`）；文档 = README / INDEX / AGENTS + 本地 FACT（另有私有归档）；旧总索引、评分与 Studio 见 `_archive/README.md` | Utility / On Demand | 稳定，按需维护：只做知识与状态追踪，不调度、不评分、不派工；本轮 SSOT 对齐后停止 |
 
 ---
 
