@@ -1,27 +1,57 @@
 # VIBE 工作区
 
-[项目总索引](PROJECTS.md)保留各项目的公开版本、成果和限制。子模块只覆盖需要本地研发的公开项目。
+VIBE 的仓库名为 `auto-dead-serious`。在同一个工作目录下，VIBE 与各项目平级。每个仓库独立管理版本、依赖、测试和发布。获取 VIBE 只会取得总览与维护工具。
+
+## 布局
+
+```text
+vibe/
+├── auto-dead-serious/
+│   ├── PROJECTS.md
+│   ├── _docs/
+│   ├── _scripts/
+│   ├── _tests/
+│   └── _tools/
+├── autofe/
+└── pathlm/
+```
+
+示例中的两个项目按需获取。VIBE 的 `_docs/` 保存文档和[历史横评](_docs/result/catalogue-redesign/README.md)。`_scripts/`、`_tests/`、`_tools/` 分别保存生成脚本、测试和辅助工具。本机的 `_dashboard/` 提供 Studio，`_local/` 存放私有资料，保持 Git 忽略。
 
 ## 检出项目
 
-```sh
-git clone https://github.com/ZisIsNotZis/auto-dead-serious.git vibe
-cd vibe
-```
-
-按 `PROJECTS.md` 选择项目目录，再以父仓路径初始化所需子模块：
+在选定的工作目录中运行以下命令。已有同名目录时先检查远端、分支和未提交的工作，跳过对应的克隆命令。
 
 ```sh
-git submodule update --init --depth 1 -- path/to/project
+git clone https://github.com/ZisIsNotZis/auto-dead-serious.git
+git clone https://github.com/ZisIsNotZis/autofe.git
+git -C autofe remote -v
+git -C autofe status --short --branch
 ```
 
-可用 `git submodule status` 核对固定版本。本地目录名可能与上游仓库名不同，身份以 `.gitmodules` 中的 URL 为准。已有工作区接入或更新前，先检查未提交和未跟踪文件、本地独有分支及远端差异。不要用强制更新或清理操作覆盖本地工作。状态前缀 `+` 表示当前检出版本偏离父仓记录，应先确认实际工作再决定是否调整。
+[项目索引](PROJECTS.md)中的仓库名指向项目主页。要体验特定版本，请用该行的下载或复现入口。默认分支可能与交付版本不同。例如，单独验证 AutoFE 离线版时，可以在工作目录下新建一个独立检出。
+
+```sh
+git clone --branch archive/offline-compare-311c7e1b --single-branch https://github.com/ZisIsNotZis/autofe.git autofe-example
+git -C autofe-example rev-parse HEAD
+```
+
+核对输出与索引中的版本一致，再按 `autofe-example/delivery/compare/README.md` 操作。也可以直接从索引下载离线包。
+
+## 验收入口
+
+在 VIBE 仓库内检查公开目录和历史横评。历史评审测试需要完整的 VIBE 提交历史，无需安装其他项目。
+
+```sh
+python3 -B _tools/scope.py --check
+python3 -B -m unittest discover -s _tests
+```
+
+验证产品时，从用户能取得的版本完成实际任务，再检查重新打开后的使用情况。研究项目要给出证据、复算方法和适用范围。目录检查只覆盖索引和版本记录。
 
 ## 项目生命周期
 
-VIBE 即 auto-dead-serious，维护 Studio、项目目录、横评和恢复入口。跟踪所有活动项目，需要本地研发的用子模块，负责人暂离不改变归类。无研发任务的撤销子模块，改为 Markdown 条目。私人及未发布项目保留在本机私有目录，不向公开父仓披露名称、地址或资料。
-
-1. 核对目标、负责人结论和最新反馈。在 VIBE 留下名称、用途、中文目标、状态、结果、限制、代表成果、证据、可恢复版本和横评、竞品、Reference 入口。移除工作区后仍须可读。
-2. 确认 Codex、Pi 及后台任务交接退出。重查工作树、分支、标签、未跟踪和忽略文件、研究原件、大文件及远端。未交接的保留原位。
-3. 按原有权限和可见性将完成的个人项目成果推送到原仓库。回读提交并验证源码、数据、交付物可恢复。禁止强推或擅自公开。
-4. 更新父仓目录、固定提交和子模块声明，验证 Studio 入口，推送并回读父仓。撤销跟踪与删除副本分开做。仅删除已完成、无写入者、无独有内容且可恢复的本地副本。复查链接和释放空间。其他副本保留并在本机写明原因。
+1. 立项时在独立项目仓库记录目标和使用入口。VIBE 用[项目索引](PROJECTS.md)连接公开仓库、成果、证据和固定版本。私人资料和未公开的项目身份只保存在本机。
+2. 交付时核对原目标、用户反馈、负责人结论和剩余限制。按原权限和可见性推送到原仓库，重新取回交付版本，确认源码、数据和成果可恢复。保留历史版本与横评依据。
+3. 更新 VIBE 的目录和 Studio 入口，验证预览、下载和恢复路径。按授权推送目录并回读核对。项目仓库和 VIBE 分别提交。
+4. 迁移或回收前先确认写入者、会话和后台任务已交接退出。检查分支、标签、未跟踪与忽略文件、独有资料及外部引用。仅清理已完成、可恢复、没有独有内容或使用依赖的副本。保留其他副本及原因，再检查入口和释放空间。

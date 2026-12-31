@@ -10,6 +10,10 @@ worktrees
 .env.*
 !.env.example
 
-# Machine-local project records and credentials
+# Local runtime history and credentials
+.praxis2/
 /_local/
-/.praxis2/
+
+# Local animation evidence, including the original directory
+/_animation_evidence/
+/agentic-animation-evidence/

@@ -1,0 +1,18 @@
+# Files above the projects that name one, with the reason each may.
+# A line is: path-glob<TAB>reason
+PROJECTS.md	workspace index of project versions and delivery status
+_docs/PROJECTS-DETAIL.md	project evidence and limits linked from the index
+README.md	the front page: a name, its goal and its score, from the horizontal judgement
+README.zh-CN.md	the same page in Chinese
+WORKSPACE.md	checkout facts: which directories have no remote, so the pin gap is explained
+_docs/plan/catalogue.md	a score compares siblings, which no child can do about itself, so it lives one layer up
+_docs/plan/catalogue-curation.md	a score compares siblings, which no child can do about itself, so it lives one layer up
+_docs/plan/catalogue-fast.md	a score compares siblings, which no child can do about itself, so it lives one layer up
+_docs/plan/catalogue-redesign.md	a score compares siblings, which no child can do about itself, so it lives one layer up
+_docs/product/catalogue.md	a score compares siblings, which no child can do about itself, so it lives one layer up
+_docs/product/catalogue-calibration.md	a score compares siblings, which no child can do about itself, so it lives one layer up
+_docs/result/catalogue*.md	a score compares siblings, which no child can do about itself, so it lives one layer up
+_docs/result/catalogue/*.md	a score compares siblings, which no child can do about itself, so it lives one layer up
+_docs/result/catalogue-redesign/*.md	a score compares siblings, which no child can do about itself, so it lives one layer up
+mail/*.md	a raise quotes the child it came from and must name it, or the person cannot answer which project is meant
+_docs/needs-you.md	the rendered list of those raises, so it names exactly what they name

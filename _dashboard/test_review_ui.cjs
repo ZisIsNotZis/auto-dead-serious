@@ -1,0 +1,34 @@
+// Isolated component regression for the legacy personal-review controls.
+const {JSDOM}=require('jsdom');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const tick=()=>new Promise(r=>setTimeout(r,10));
+(async()=>{
+  const w=new JSDOM('<main id="host"></main>',{url:'http://127.0.0.1:18765/',runScripts:'outside-only'}).window;
+  const d=w.document,q=s=>d.querySelector(s),host=q('#host');
+  Object.defineProperty(w.crypto,'randomUUID',{value:()=> '22222222-2222-4222-8222-222222222222'});
+  let confirm=false;w.confirm=()=>confirm;
+  const requests=[];
+  w.fetch=async(_url,options)=>{const body=JSON.parse(options.body);requests.push(body);return{ok:true,json:async()=>({ok:true,decision:body.decision,at:'2026-12-30T03:00:00Z'})};};
+  w.eval(fs.readFileSync(path.join(__dirname,'review.js'),'utf8'));
+  const project={name:'synthetic-review',review:{ready:true,key:'b'.repeat(64),version:'fixture-2',scope:'仅合成 UI 回归',steps:['打开结果','核对版本'],question:'此处的成果清楚吗？',url:'/downloads/synthetic.zip',label:'合成附件',decision:''}};
+  const render=()=>w.renderReview({host,project,refresh:async()=>{}});
+  render();
+  assert.match(host.textContent,/fixture-2/);assert.equal(host.querySelectorAll('.vibe-review-button').length,3);
+  assert.equal(host.querySelector('.vibe-review-entry[href="/downloads/synthetic.zip"]').textContent,'打开试用入口：合成附件');
+  const message=q('.vibe-review-message');message.value='保留的合成意见';message.dispatchEvent(new w.Event('input'));
+  q('.vibe-review-button').click();await tick();assert.equal(requests.length,0,'cancelled confirmation must not write');
+  confirm=true;q('.vibe-review-button').click();await tick();
+  assert.equal(requests.length,1);assert.equal(requests[0].decision,'accept');assert.equal(requests[0].project,'synthetic-review');assert.equal(requests[0].message,'保留的合成意见');
+  project.review.decision='accept';project.review.at='2026-12-30T03:00:00Z';render();
+  assert.match(q('.vibe-review-recorded').textContent,/通过本次验收/);assert.equal(host.querySelectorAll('.vibe-review-button').length,0);
+  project.review.decision='later';render();assert.equal(host.querySelectorAll('.vibe-review-button').length,4);
+  q('.vibe-review-message').value='撤回说明';q('.vibe-review-message').dispatchEvent(new w.Event('input'));
+  [...host.querySelectorAll('.vibe-review-button')].find(b=>b.textContent.includes('撤回已记录决定')).click();await tick();
+  assert.equal(requests.at(-1).decision,'withdraw');assert.equal(requests.at(-1).message,'撤回说明');
+  project.review.decision='withdraw';render();assert.equal(host.querySelectorAll('.vibe-review-button').length,3);
+  project.review.ready=false;render();assert.equal(host.querySelectorAll('.vibe-review-button').length,0);assert.ok(q('.vibe-review-recorded'));
+  console.log('Legacy review link, confirmation, accept, withdrawal, and draft persistence passed');
+  w.close();
+})().catch(e=>{console.error(e);process.exitCode=1;});

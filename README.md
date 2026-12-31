@@ -2,80 +2,73 @@
 
 English | [简体中文](README.zh-CN.md)
 
-[Current projects and delivery queue](PROJECTS.md) · [Workspace guide](WORKSPACE.md) · [Historical reviews and scores](docs/result/catalogue-redesign/README.md)
+[Project status and evidence](PROJECTS.md) · [Workspace guide](WORKSPACE.md) · [Historical reviews and scores](_docs/result/catalogue-redesign/README.md)
 
-> A serious, inspectable home for weird software ideas: independent projects,
-> pinned together without flattening their histories.
+VIBE (`auto-dead-serious`) sits alongside the project repositories. [Clone the projects you need](WORKSPACE.md#检出项目) as siblings. Each repository keeps its own history and toolchain.
+
+**Current workflow:** use the local [VIBE Studio](http://127.0.0.1:18765/) to inspect project goals, results, evidence and open gaps. The catalogue below is a historical assessment snapshot, not the live project status.
 
 **For:** someone deciding whether the author can build a thing — a collaborator, a hiring reader, an engineer who wants the source rather than a pitch.
-**Not for:** a package registry, a monorepo with one build, or a promise that any of this is production-supported. Each child owns its own toolchain, licence, tests and release path.
+**Not for:** a package registry, a monorepo with one build, or a promise that any of this is production-supported. Each project owns its own toolchain, licence, tests and release path.
 
 [![License](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
 [![Contributing](https://img.shields.io/badge/docs-contributing-0f766e)](CONTRIBUTING.md)
 
-![Four projects from the collection](docs/media/showcase.jpg)
+![Four projects from the collection](_docs/media/showcase.jpg)
 
 *Left to right: VibeOS, Raid Calc, Pelican Bike, AutoFE — crops of screenshots committed to those repositories, not renders made for this page.*
 
-## The collection, ranked
+## Historical catalogue snapshot
 
 <!-- BEGIN GENERATED SHOWCASE -->
 | Project | What it is | State | Showcase | Idea | Realized | Upside | Delivery |
 |---|---|---|---:|---:|---:|---:|---:|
-| [helpagent](docs/result/catalogue-redesign/README.md#helpagent) | A completed research campaign and harness measuring a fixed small local model in bounded… | delivered-once | 7.6 | 7.7 | 7 | 7.2 | 9 |
-| [auto_maintain_bench](docs/result/catalogue-redesign/README.md#auto-maintain-bench) | A benchmark for small language models diagnosing and maintaining Linux hosts through constrained bash… | working | 6.8 | 7.0 | 6 | 6.4 | 8 |
-| [agentic-animation](docs/result/catalogue-redesign/README.md#agentic-animation) | A local, project-agnostic pipeline for structured-story input, code-driven 2D puppet motion, replaceable… | working | 6.8 | 6.3 | 7 | 6.0 | 7 |
-| [murderMysteryGame](docs/result/catalogue-redesign/README.md#murdermysterygame) | 《寿宴》 is a printable six-player-and-host mystery-game POC with role booklets, host instructions, clue cards,… | delivered-once | 6.5 | 7.0 | 6 | 5.2 | 7 |
-| [fat_kakeya_needle](docs/result/catalogue-redesign/README.md#fat-kakeya-needle) | A mathematical and computational research workbench on minimizing the swept area of a 1×ε rectangle during a… | prototype | 6.3 | 7.3 | 5 | 5.6 | 6 |
-| [raid_calc](docs/result/catalogue-redesign/README.md#raid-calc) | Offline browser calculator for expected data loss over time in arbitrarily nested storage pools, with a CTMC… | delivered-once | 5.9 | 6.0 | 6 | 4.5 | 8 |
-| [aps](docs/result/catalogue-redesign/README.md#aps) | An experimental local planning workbench that models manufacturing item flows, compiles constraints,… | prototype | 5.8 | 5.3 | 6 | 5.2 | 7 |
-| [dojo](docs/result/catalogue-redesign/README.md#dojo) | A local CLI and SQLite proof of concept for storing revisable, sourced discussion candidates, alternatives,… | prototype | 5.8 | 6.3 | 5 | 4.9 | 6 |
+| [helpagent](_docs/result/catalogue-redesign/README.md#helpagent) | A completed research campaign and harness measuring a fixed small local model in bounded… | delivered-once | 7.6 | 7.7 | 7 | 7.2 | 9 |
+| [auto_maintain_bench](_docs/result/catalogue-redesign/README.md#auto-maintain-bench) | A benchmark for small language models diagnosing and maintaining Linux hosts through constrained bash… | working | 6.8 | 7.0 | 6 | 6.4 | 8 |
+| [agentic-animation](_docs/result/catalogue-redesign/README.md#agentic-animation) | A local, project-agnostic pipeline for structured-story input, code-driven 2D puppet motion, replaceable… | working | 6.8 | 6.3 | 7 | 6.0 | 7 |
+| [murderMysteryGame](_docs/result/catalogue-redesign/README.md#murdermysterygame) | 《寿宴》 is a printable six-player-and-host mystery-game POC with role booklets, host instructions, clue cards,… | delivered-once | 6.5 | 7.0 | 6 | 5.2 | 7 |
+| [fat_kakeya_needle](_docs/result/catalogue-redesign/README.md#fat-kakeya-needle) | A mathematical and computational research workbench on minimizing the swept area of a 1×ε rectangle during a… | prototype | 6.3 | 7.3 | 5 | 5.6 | 6 |
+| [raid_calc](_docs/result/catalogue-redesign/README.md#raid-calc) | Offline browser calculator for expected data loss over time in arbitrarily nested storage pools, with a CTMC… | delivered-once | 5.9 | 6.0 | 6 | 4.5 | 8 |
+| [aps](_docs/result/catalogue-redesign/README.md#aps) | An experimental local planning workbench that models manufacturing item flows, compiles constraints,… | prototype | 5.8 | 5.3 | 6 | 5.2 | 7 |
+| [dojo](_docs/result/catalogue-redesign/README.md#dojo) | A local CLI and SQLite proof of concept for storing revisable, sourced discussion candidates, alternatives,… | prototype | 5.8 | 6.3 | 5 | 4.9 | 6 |
 
 **70 historically assessed projects**: 5 working · 33 prototype · 1 design-only · 18 delivered-once · 9 archive · 4 private. 52 rows are still a first-pass estimate.
 
-All 70 assessed projects, each with what you actually see, how every number was reached, what stays unverified and how the rating moved: [**open the gallery**](docs/result/catalogue-redesign/README.md). Scores are ordinal 0–10 judgement estimates from written evidence, not measurements, and the scale is defined there.
+All 70 assessed projects, each with what you actually see, how every number was reached, what stays unverified and how the rating moved: [**open the gallery**](_docs/result/catalogue-redesign/README.md). Scores are ordinal 0–10 judgement estimates from written evidence, not measurements, and the scale is defined there.
 
-<!-- Generated by scripts/catalogue_final.py from assessments.json. Edit the ratings, not this block. -->
+<!-- Generated by _scripts/catalogue_final.py from assessments.json. Edit the ratings, not this block. -->
 <!-- END GENERATED SHOWCASE -->
 
 ## Quickstart
 
-See [Projects](PROJECTS.md) for current status, accepted deliveries and the queue. [Workspace](WORKSPACE.md) covers existing checkouts and acceptance.
+See [Projects](PROJECTS.md) for verified results, usable entry points and remaining limitations. [Workspace](WORKSPACE.md) covers existing checkouts and acceptance.
 
 ```sh
 git clone https://github.com/ZisIsNotZis/auto-dead-serious.git vibe
 cd vibe
 ```
 
-Ratings refer to their recorded historical revisions. Regenerate the tables with `python3 scripts/catalogue_final.py`.
+Ratings refer to their recorded historical revisions. Regenerate the tables with `python3 _scripts/catalogue_final.py`.
+
+## Local VIBE Studio
+
+For the current personal-project portfolio, open the loopback-only [VIBE Studio](http://127.0.0.1:18765/) when the local dashboard service is running. It brings project goals, results, gaps, evidence and owner activity into one view, with project details, a sourced research map, quality records and local feedback. Studio data is maintained from project records and private local cards. It does not publish private material or replace a project's own research and model conditions. See [`_dashboard/README.md`](_dashboard/README.md) for use and recovery.
 
 ## Status and limits
 
 - **Every score on this page is an ordinal 0–10 judgement estimate from written evidence.** No build, test, render or model run backs any of them; none of the numbers is a measurement.
 - **52 of the 70 rows have not been audited.** They keep a first-pass estimate; only audited rows say so in their trajectory.
-- The published catalogue gives each project what a visitor actually sees, how each axis was reached, what stays unverified, and how its rating moved — [open it](docs/result/catalogue-redesign/README.md).
-- Media on this page is a crop of a file already committed in a child repository, captioned with its source. Nothing was rendered, staged or edited for this page.
-- Optional checkout notes live in [WORKSPACE.md](WORKSPACE.md); [agent-policy](https://github.com/ZisIsNotZis/agent-policy) is the historical policy now incorporated into Praxis and Praxis2.
+- The published catalogue gives each project what a visitor actually sees, how each axis was reached, what stays unverified, and how its rating moved — [open it](_docs/result/catalogue-redesign/README.md).
+- Media on this page is a crop of a file already committed in a project repository, captioned with its source. Nothing was rendered, staged or edited for this page.
 
-## What “serious” means here
+## How to read this workspace
 
-- **Reproducible:** version, changelog, commands and dated evidence — [an example](fat_kakeya_needle/) that keeps its certificates next to its claims.
-- **Readable:** a compact README that says what the thing is and is not, before any feature list.
-- **Visible:** screenshots, recordings and demo packages where they exist, instead of adjectives.
-- **Maintainable:** issues and PRs are welcome, and agents can help while humans review and merge.
+Project goals, current decisions, evidence and limits belong to their project records. The historical catalogue explains the basis and date of its own assessments. Neither its scores nor an older README should be used as a current project status without checking the linked source and version.
 
-## Scope and non-goals
+## Scope and contribution
 
-This is an index and a release boundary, not a monorepo, a shared build system, or a claim that every experiment is production-ready. Generated dependencies, credentials, private material and unreviewed media do not belong here.
-
-## Future vision 🛰️
-
-The collection should become a coherent catalogue of working ideas: every useful project can be tried in minutes, every innovation has measurable evidence, and every mature app has a release users can install. Projects keep their own documentation and release path; the roadmap is driven by the next meaningful project rather than a fixed inventory.
-
-## Contributing
-
-Open an issue or PR against the relevant child repository, or against this index for membership and the catalogue; the policy itself takes issues in [agent-policy](https://github.com/ZisIsNotZis/agent-policy). Include the affected path, evidence, and verification command. Agents may assist with triage, research, tests, docs, and implementation; maintainers review and merge.
+VIBE maintains the catalogue and version links. See [CONTRIBUTING.md](CONTRIBUTING.md) and the instructions in each project before contributing. Publishing changes requires separate authorization.
 
 ## License
 
-This aggregator's original materials are AGPL-3.0-only. Projects retain their own licenses, including the MIT-licensed [agent-policy archive](https://github.com/ZisIsNotZis/agent-policy).
+This aggregator's original materials are AGPL-3.0-only. Projects retain their own licenses.
