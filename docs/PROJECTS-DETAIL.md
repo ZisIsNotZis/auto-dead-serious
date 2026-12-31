@@ -46,7 +46,18 @@ v1 数值里程碑后已恢复证书优化。**发布边界已在 `STATUS.md` �
 
 ## flashdb
 
-**已核对的范围与边界（全文）**：公开代码和 README 有单机业务请求与从工作负载学习布局的原型；单机效益对照未达标，真实发布来源链仍待验。
+[下载研究原型 72c5059](https://codeload.github.com/ZisIsNotZis/flashdb/tar.gz/72c505926127eeba2245073dddea15645da62d64) · [中文说明](https://github.com/ZisIsNotZis/flashdb/blob/72c505926127eeba2245073dddea15645da62d64/README.zh-CN.md)
+
+调用者一次提交完整业务事务，数据库根据访问模式学习布局。旧合成实验混入后端和请求分布差异，无法单独判断布局收益。在[同一后端的配对实验](https://github.com/ZisIsNotZis/flashdb/blob/72c505926127eeba2245073dddea15645da62d64/.scratch/2026-12-16-horizon/issues.md)中，内存索引预算为零、查询固定、每四次调用插入一次时，延迟构建策略相对扫描的累计耗时比中位数从第 160 次的 1.051 降至第 640 次的 0.529。文件长度约为扫描组的两倍。这个结果限于合成负载。
+
+解压后进入源码根目录，用 Python 3 复算已保存的布局和订单实验。各自输出应与同目录的 `logs/score.out` 一致。
+
+```sh
+(cd .scratch/2026-12-16-horizon && python3 -I score.py < logs/run.out)
+(cd .scratch/2026-12-16-orders && python3 -I score.py < logs/run.out)
+```
+
+[单客户端订单对照](https://github.com/ZisIsNotZis/flashdb/blob/72c505926127eeba2245073dddea15645da62d64/.scratch/2026-12-16-orders/issues.md)核对了 4608 次调用和重连后的状态。逐笔提交时，FlashDB 的累计耗时分别是 SQLite 和 PostgreSQL 的 1.555 和 2.045 倍。
 
 ## socraticMirror
 
