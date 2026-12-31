@@ -22,23 +22,21 @@ VIBE 是作者个人研发项目组合（112 个项目对象）的**知识与状
 
 ## 工作区
 
-VIBE 与各项目仓库**平级**放在同一个工作目录下（如 `vibe/`），每个仓库独立管理版本、依赖、测试与发布。VIBE 不嵌入、不启动、不调度其他项目。
+VIBE 与各项目仓库各自独立管理版本、依赖、测试与发布。VIBE 不嵌入、不启动、不调度其他项目。
 
 ```text
-vibe/
-├── auto-dead-serious/     ← VIBE（本仓库）
-│   ├── INDEX.md
-│   ├── AGENTS.md
-│   ├── FACT.md            ← 仅本机，不进 Git
-│   └── _tools/check_index.py
-├── autofe/                ← 其他项目各自独立克隆，按需检出
-└── pathlm/
+/mnt/d/vibe/auto-dead-serious/ # VIBE（本仓库；含 Git 忽略的 FACT.md 与 _local/）
+~/onlybrains, ~/dojo, ...     # 2026-12-31 从 ~/chk 迁来、有后续研发价值的项目（见 INDEX「工作区」节）
+/mnt/d/vibe/<project>/        # 既有的其他工作副本（squish、ergon、pelican-lab …），未迁移
+~/vibe-private/               # FACT.md 的私有归档（本地 Git，无 remote；另一份在 _local/vibe-private/）
 ```
 
 ```sh
 git clone https://github.com/ZisIsNotZis/auto-dead-serious.git
 python3 -B _tools/check_index.py          # 覆盖、状态计数自检（--fix：按项目行重算「按状态看」表）
 ```
+
+其余项目没有本地副本，需要时从各自远端重新 clone。`~/chk`（早期的调查与临时克隆工作区）已在 2026-12-31 整理后删除。
 
 ## 私有与公开边界
 

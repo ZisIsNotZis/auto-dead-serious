@@ -50,18 +50,18 @@
 | 项目 | 是什么 | 现在 | 状态 | 处置 / 方向 |
 |---|---|---|---|---|
 | [Squish](FACT.md#squish) | 把冻结的离散神经网络精确编译成组合逻辑电路，在逐位等价（含模型原有错误）下求最小 Boolean DAG | 16 token 主结果 933 门（已证下界 39）；8 token 18 门；带离线图谱与三条复验命令 | Revisit | 已有重要成果但研究覆盖范围不足；恢复精确等价电路与全局优化空间的继续探索 |
-| [OnlyBrains](FACT.md#onlybrains) | 拿掉一切外部执行、观测与反馈，只留记忆与交流，测模型仅凭内生认知能走多远 | 公开仓有 10 篇 findings、9 份冻结协议、1,608 条可离线回放请求；README 自述已被改成「分工是否有帮助」 | Revisit | 明显跑偏（成了多 Agent 协作拓扑研究）；恢复无外部执行工具下的纯认知边界研究 |
-| [Dojo](FACT.md#dojo) | 把人的隐性经验抽出来、蒸馏成可检验的知识，并在网络中跨个体积累、传播、融合、形成理论 | master 可检：46 模块约 1.9 万行、1,422 个测试；道图 13 条道、落地 3 条（弱观察）、晋升 0 | Revisit | 严重收窄为「知识候选评审 CLI」；恢复跨个体知识积累、蒸馏、传播、融合与理论形成的研究愿景 |
-| [Pelican Lab](FACT.md#pelican-lab) | 极短、与任务无关的提示前缀能多大程度改变本地 Qwen 的工作行为（认知行为控制） | 15 commit：9 份报告 + 7 份预注册 + 3 个离线图册（238 张图）；AGENTS 自述无待恢复采集 | Revisit | 阶段成果已有但可能过早收敛；继续「极短、泛化的认知行为控制」 |
-| [Praxis2](FACT.md#praxis2) | 自写的本地 Agent Harness（目录＝一个同伴 + 一份连续上下文），同时是研究装置 | main 0.1.2：11.2k 行 + web 工作台 + 405 个测试；research 四组件可离线 verify 但无 run 结果；原机现场已不存在 | Revisit | 重新审视 Harness 对中小模型开放性研发能力的真实增强，而不是继续堆管理设施 |
-| [Ergon](FACT.md#ergon) | 让非开发岗位的普通人用自然语言 + 原始资料，在 harness 里长出可每天办业务的 Web 工作台；并研究人机信任的建立 | 9.3k+ 行 harness、38 个 benchmark 场景、本机大量实验与 396 个 workspace；公开 main 不含实验证据与私有轨迹 | Revisit | 恢复「低阻力介入、渐进式人机协作与信任建立」的完整产品愿景 |
-| [Backseat](FACT.md#backseat) | 「坐在你人生的后座」的本地优先旁观型 AI 伴侣：持续观察、分层记忆、适时开口 | 47 个模块两套并存（旧弹幕路径 + 新 app/ocr/tray）；r21 轻量包约 36 MB 未签名未公开；HEAD 只剩 CSV/OCR 一类工具 | Revisit | 实现严重收窄；恢复端侧主动观察、理解用户处境、适时提供帮助的核心构想 |
-| [HelpAgent](FACT.md#helpagent) | 控制权反转的编程 Harness：SWE 流程写成程序，小模型只作被调用的自然语言认知节点 | harness 约 1.9 万行 Python + 35 题语料 + projection；Goal 已被重述为「公开预印本 + 一条复现命令」 | Revisit | 恢复控制权反转、程序组织认知过程与小模型 SWE 增强研究（语言只是介质） |
-| [AutoFE](FACT.md#autofe) | 业务语义与呈现彻底解耦，由通用引擎按用户、产品形态、状态与上下文形成适当的前端表达 | 资产分散四处（master 引擎、semantic-kernel 分支、archive 分支、未入库的 12 月工作）；成本/泛化主张未证 | Revisit | 恢复「语义—呈现解耦 + 面向不同用户和状态的自适应表达」；12 月 `/goal` 的确定性路线只是阶段选择 |
+| [OnlyBrains](FACT.md#onlybrains) | 拿掉一切外部执行、观测与反馈，只留记忆与交流，测模型仅凭内生认知能走多远 | 公开仓有 10 篇 findings、9 份冻结协议、1,608 条可离线回放请求；README/AGENTS/DASHBOARD 的「分工是否有帮助」窄化自述已改正（SSOT 对齐 12-31） | Revisit | 恢复无外部执行工具下的纯认知边界研究；文档已对齐，研究本身待续 |
+| [Dojo](FACT.md#dojo) | 把人的隐性经验抽出来、蒸馏成可检验的知识，并在网络中跨个体积累、传播、融合、形成理论 | master 可检：46 模块约 1.9 万行、1,422 个测试；道图 13 条道、落地 3 条（弱观察）、晋升 0；AGENTS/README/product 已恢复跨个体目标（SSOT 对齐 12-31） | Revisit | 恢复跨个体知识积累、蒸馏、传播、融合与理论形成的研究愿景（master 仍是单人 CLI POC） |
+| [Pelican Lab](FACT.md#pelican-lab) | 极短、与任务无关的提示前缀能多大程度改变本地 Qwen 的工作行为（认知行为控制） | 9 份报告 + 7 份预注册 + 3 个离线图册；第十轮筛查完成、第十一轮预注册；AGENTS/HANDOFF 已恢复通用主问题（鹈鹕题为固定探针，SSOT 对齐 12-31） | Revisit | 继续「极短、泛化的认知行为控制」 |
+| [Praxis2](FACT.md#praxis2) | 自写的本地 Agent Harness（目录＝一个同伴 + 一份连续上下文），同时是研究装置 | main 0.1.2：11.2k 行 + web 工作台 + 405 个测试；research 四组件可离线 verify 但无 run 结果；原机现场已不存在；AGENTS/README/HANDOFF 已补回研究目标（SSOT 对齐 12-31） | Revisit | 重新审视 Harness 对中小模型开放性研发能力的真实增强，而不是继续堆管理设施 |
+| [Ergon](FACT.md#ergon) | 让非开发岗位的普通人用自然语言 + 原始资料，在 harness 里长出可每天办业务的 Web 工作台；并研究人机信任的建立 | 9.3k+ 行 harness、38 个 benchmark 场景、本机大量实验与 396 个 workspace；公开 main 不含实验证据与私有轨迹；AGENTS 目标已恢复完整愿景（SSOT 对齐 12-31） | Revisit | 恢复「低阻力介入、渐进式人机协作与信任建立」的完整产品愿景 |
+| [Backseat](FACT.md#backseat) | 「坐在你人生的后座」的本地优先旁观型 AI 伴侣：持续观察、分层记忆、适时开口 | 47 个模块两套并存（旧弹幕路径 + 新 app/ocr/tray）；r21 轻量包约 36 MB 未签名未公开；HEAD 只剩 CSV/OCR 一类工具；AGENTS/README 已补回后座愿景（SSOT 对齐 12-31） | Revisit | 恢复端侧主动观察、理解用户处境、适时提供帮助的核心构想 |
+| [HelpAgent](FACT.md#helpagent) | 控制权反转的编程 Harness：SWE 流程写成程序，小模型只作被调用的自然语言认知节点 | harness 约 1.9 万行 Python + 35 题语料 + projection；AGENTS/README/2_GOAL 已恢复控制权反转目标，预印本只是阶段交付（SSOT 对齐 12-31） | Revisit | 恢复控制权反转、程序组织认知过程与小模型 SWE 增强研究（语言只是介质） |
+| [AutoFE](FACT.md#autofe) | 业务语义与呈现彻底解耦，由通用引擎按用户、产品形态、状态与上下文形成适当的前端表达 | 资产分散四处（master 引擎、semantic-kernel 分支、archive 分支、未入库的 12 月工作）；成本/泛化主张未证；已新建 AGENTS.md 并恢复解耦目标（SSOT 对齐 12-31） | Revisit | 恢复「语义—呈现解耦 + 面向不同用户和状态的自适应表达」；确定性路线只是阶段选择 |
 | [Superindividual](FACT.md#superindividual) | 一个持续思考的 AI 个体同时与许多互不相识的人对话，研究统一身份内的规模化认知与组织 | 公开快照 25 模块 + 测试；32 KB 的 DESIGN.md 是唯一规范；本机工作树未提交、push 已禁用 | Revisit | 恢复「统一智能身份内部的规模化认知与组织」研究 |
-| [FlashDB](FACT.md#flashdb) | 单机数据库研究：物理布局（页大小、合并阈值、派生索引）从真实访问模式与数据分布里在线学 | engine 1.94 万行 Rust + harness 1.48 万行 Python（含 layout_learner）；头条战果相对 declared 臂，条款要求的 static-derived 口径约为 0 | Revisit | 恢复由真实访问模式与数据分布驱动的数据库物理结构演化研究 |
-| [Tiny-LLM-Eval-Factors](FACT.md#tiny-llm-eval-factors) | 把「哪些因素真正改变本地 LLM 的端到端基准分数」做成受控测量 | 1,516 文件；experiments.sqlite 3,379 行 / 212 模型 / 163 run_tag，约 76% 为代码类任务 | Revisit | 恢复完整因素空间及其对真实端到端 Agent 能力的影响研究 |
-| [Auto_maintain_bench](FACT.md#auto_maintain_bench) | 面向真实 Linux 运维的两件事：可工作的运维 Agent Harness，以及对应的 Benchmark | harness 约 2.6k 行、172 个 scenarios；README 自述「已关闭里程碑、无进一步计划」 | Revisit | 保留运维 Agent Harness 与 Benchmark 双重目标，不以 Benchmark 取代 Agent |
+| [FlashDB](FACT.md#flashdb) | 单机数据库研究：物理布局（页大小、合并阈值、派生索引）从真实访问模式与数据分布里在线学 | engine 1.94 万行 Rust + harness 1.48 万行 Python；相对 declared +41–51%，相对条款要求的 static-derived 打平；README/AGENTS 已如实标注（SSOT 对齐 12-31） | Revisit | 恢复由真实访问模式与数据分布驱动的数据库物理结构演化研究 |
+| [Tiny-LLM-Eval-Factors](FACT.md#tiny-llm-eval-factors) | 三族因素（模型本身 / 量化 / 运行时参数）对真实 agentic 基准端到端分数的受控测量 | 1,516 文件；experiments.sqlite 3,379 行 / 212 模型 / 163 run_tag，约 76% 为代码类任务；README/STATUS/AGENTS 已恢复完整目标（SSOT 对齐 12-31） | Revisit | 恢复完整因素空间及其对真实端到端 Agent 能力的影响研究 |
+| [Auto_maintain_bench](FACT.md#auto_maintain_bench) | 面向真实 Linux 运维的两件事：可工作的运维 Agent Harness，以及对应的 Benchmark | harness 约 2.6k 行、172 个 scenarios；README/STATUS/AGENTS 已恢复双重目标，公开线 vs 本地线未合并（SSOT 对齐 12-31） | Revisit | 保留运维 Agent Harness 与 Benchmark 双重目标，不以 Benchmark 取代 Agent |
 | [SocraticMirror](FACT.md#socraticMirror) | 低压力、非考试的对话 + 推理地图，帮人从自己的处境认识知识结构与认知盲区 | 本地 master 与 origin 分叉、12 月全部工作未提交（41 改 + 91 新）；SKILL.md + engine 交付 | Revisit | 恢复「帮人认识自身知识结构与认知盲区」的完整体验 |
 
 ## B · 方向总体有价值，保留后续研究空间（16）
@@ -217,6 +217,14 @@ VIBE 不是持续研发项目：本次重整完成后只在需要时维护知识
 | 项目 | 是什么 | 现在 | 状态 | 处置 |
 |---|---|---|---|---|
 | [auto-dead-serious](FACT.md#auto-dead-serious) | VIBE 组合本身：项目事实、状态索引与维护规则（此前还有总索引、横评打分与 Studio） | 2026-12-31 重整：仓库 `/mnt/d/vibe/auto-dead-serious`（origin GitHub `main`）；文档 = README / INDEX / AGENTS + 本地 FACT（另有私有归档）；旧总索引、评分与 Studio 见 `_archive/README.md` | Utility / On Demand | 稳定，按需维护：只做知识与状态追踪，不调度、不评分、不派工；本轮 SSOT 对齐后停止 |
+
+---
+
+## 工作区（2026-12-31 整理后）
+
+- **后续研发时使用的工作副本（`~/<repo>`）**：Revisit 中在 `~/chk` 的 8 个——onlybrains、dojo、praxis2、helpagent、autofe、flashdb、tiny-llm-eval-factors、auto_maintain_bench；Pending Development 的 3 个——semanticZoom、monopoly12、hypermaker。已从 `~/chk` 移到用户主目录；SSOT 修订已本地提交，未推送。
+- **`/mnt/d/vibe/<repo>` 的既有工作副本**：squish、pelican-lab、ergon、backseat、superindividual、socraticMirror（Revisit）；agentic-animation、learn_draw、noosphere、approvedByGod、nomos（On Hold 等）。未迁移。
+- **其余项目只保存在 GitHub**（私有的 H 组在私有远端；公开项目在各自公开远端）：本地无副本，需要时重新 clone（见 README 与各仓库远端）。`~/chk` 临时工作区已删除；完整事实库的私有归档在 `~/vibe-private/`。
 
 ---
 
