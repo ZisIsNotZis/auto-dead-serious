@@ -1,6 +1,3 @@
-[submodule "agentic-animation"]
-	path = agentic-animation
-	url = https://github.com/ZisIsNotZis/agentic-animation.git
 [submodule "ergon"]
 	path = ergon
 	url = https://github.com/ZisIsNotZis/ergon.git
