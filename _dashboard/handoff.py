@@ -63,7 +63,11 @@ def prepare(root, projects):
         if folder:
             record["available"] = True
             for doc in ("HANDOFF.md", "AGENTS.md"):
-                if not (folder/doc).is_symlink() and (folder/doc).is_file():
+                try:
+                    target = (folder / doc).resolve(strict=True)
+                except (OSError, RuntimeError):
+                    continue
+                if target.is_relative_to(folder) and target.is_file():
                     record["document"] = doc
                     break
         p["handoff"] = record

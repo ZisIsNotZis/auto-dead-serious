@@ -55,6 +55,16 @@ class TransferTests(unittest.TestCase):
         self.record['visibility']='public'
         self.assertEqual(self.row()['handoff']['url'],self.record['url'])
 
+    def test_document_link_stays_in_project(self):
+        target = self.repo / 'current.md'
+        target.write_text('local')
+        doc = self.repo / 'HANDOFF.md'
+        doc.symlink_to(target)
+        self.assertEqual(self.row()['handoff']['document'], 'HANDOFF.md')
+        doc.unlink()
+        doc.symlink_to(self.receipts / 'demo.json')
+        self.assertNotIn('document', self.row()['handoff'])
+
     def test_reject_unsafe_or_mismatched_receipts(self):
         for repo in ['../outside','compExample','.',None]:
             self.record['repo']=repo

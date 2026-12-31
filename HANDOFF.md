@@ -20,10 +20,12 @@
 - [nomos](https://github.com/ZisIsNotZis/nomos) · [交接](https://github.com/ZisIsNotZis/nomos/blob/6a1bd87f585328fb1a604902045ce1b3e5977637/HANDOFF.md)　小模型内化复杂工作方法
 - [noosphere](https://github.com/ZisIsNotZis/noosphere) · [交接](https://github.com/ZisIsNotZis/noosphere/blob/c0e1eb8f2c60d50ee32af72494cf0ed087546f95/HANDOFF.md)　群体能否自主积累文化和知识
 - [superindividual](https://github.com/ZisIsNotZis/superindividual) · [交接](https://github.com/ZisIsNotZis/superindividual/blob/5c2831b2235e62ac465d5d51f6139e5a5ed714b3/HANDOFF.md)　持续思考的多人私人助手
+- [praxis2](https://github.com/ZisIsNotZis/praxis2) · [交接](https://github.com/ZisIsNotZis/praxis2/blob/34e86c1dca5fa8c8388c38b3dd46d6fd9a0f9fa1/HANDOFF.md)　中小模型独立推进长期项目
 - [pelican-lab](https://github.com/ZisIsNotZis/pelican-lab) · [交接](https://github.com/ZisIsNotZis/pelican-lab/blob/847a0809a32175f3a775ffec0c0f23f85dce0303/HANDOFF.md)　通用短前缀对千问交付的影响
 
 ### 已有结论，单列供复看
 
+- [squish](https://github.com/ZisIsNotZis/squish) · [交接](https://github.com/ZisIsNotZis/squish/blob/1195af59a12d0075330ed8c995539cad6d270ffc/HANDOFF.md)　将固定模型编译为最小等价电路
 - [approvedByGod](https://github.com/ZisIsNotZis/approvedByGod)　追踪六个智能体如何改变彼此和环境
 - [onlybrains](https://github.com/ZisIsNotZis/onlybrains) · [交接](https://github.com/ZisIsNotZis/onlybrains/blob/eaf22fdc0116d3c169393be99ac6c7f8b575413b/HANDOFF.md)　分离记忆、分工和交流的贡献
 

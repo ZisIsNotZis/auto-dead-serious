@@ -327,7 +327,18 @@ class HTTPTests(unittest.TestCase):
         route = "/downloads/delay-review-correction.zip"
         target = self.root / "_local/ergon-use/delay-review-correction.zip"
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(Path(server.ROOT / "_local/ergon-use/delay-review-correction.zip").read_bytes())
+        relative, digest = server.TRIAL_FILES[route]
+        source = server.ROOT / relative
+        if source.is_file():
+            target.write_bytes(source.read_bytes())
+        else:
+            with zipfile.ZipFile(target, "w") as fixture:
+                for name in ("delay-review-correction.ergon", "到料变更.csv", "README.md"):
+                    fixture.writestr(zipfile.ZipInfo(name), b"fixture")
+            digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        patch = mock.patch.dict(server.TRIAL_FILES, {route: (relative, digest)})
+        patch.start()
+        self.addCleanup(patch.stop)
         status, headers, body = self.request_full("GET", route, headers={"Host": self.host})
         self.assertEqual(status, 200)
         self.assertEqual(headers["Content-Type"], "application/zip")
